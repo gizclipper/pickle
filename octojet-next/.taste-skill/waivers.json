@@ -1,0 +1,7 @@
+[
+  {
+    "check": "phone-number",
+    "target": "header.nav > div.wrap.nav__bar > div.nav__actions",
+    "reason": "The client's own published sales line from octojet.net, given in the brief; a real company site must show it, so rule 9's stand-in contacts do not apply."
+  }
+]

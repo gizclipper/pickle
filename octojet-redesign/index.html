@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octo Jet — Professional Cleaning Services in Singapore</title>
+<meta name="description" content="Reliable, affordable, professional cleaning for commercial, office, restaurant and residential spaces across Singapore. Trained, insured cleaners. Booking within 24–48 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2547; --navy-2:#16325E; --blue:#066AAB; --blue-600:#055A92; --blue-50:#EAF4FB;
+  --coral:#E8552B; --ink:#0B1324; --body:#334155; --muted:#5B6B80;
+  --bg:#F7F9FC; --card:#FFFFFF; --line:#E3E9F1; --ring:#066AAB;
+  --r-sm:10px; --r:16px; --r-lg:24px;
+  --sh-1:0 1px 2px rgba(15,37,71,.06),0 1px 3px rgba(15,37,71,.08);
+  --sh-2:0 10px 30px -12px rgba(15,37,71,.22);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --font-h:"Poppins",system-ui,sans-serif; --font-b:"Open Sans",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font:400 1rem/1.65 var(--font-b);color:var(--body);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--blue);text-decoration:none}
+h1,h2,h3,h4{font-family:var(--font-h);color:var(--ink);line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+p{margin:0 0 1em}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;z-index:200}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:6px}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 .975rem/1 var(--font-h);border:1.5px solid transparent;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease),box-shadow .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 18px -8px rgba(6,106,171,.7)}
+.btn-primary:hover{background:var(--blue-600)}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:var(--blue-50)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:.92rem}
+
+/* eyebrow / section headers */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 .8rem/1 var(--font-h);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--coral);border-radius:2px}
+.sec{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem)}
+.sec-head p{font-size:1.075rem;color:var(--muted)}
+
+/* top bar */
+.topbar{background:var(--navy);color:#C9D6EA;font-size:.86rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
+.topbar a{color:#fff}
+.topbar .tb-l,.topbar .tb-r{display:flex;gap:22px;align-items:center}
+.topbar span,.topbar a{display:inline-flex;align-items:center;gap:7px}
+.topbar svg.i{width:16px;height:16px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+header.site.scrolled{border-color:var(--line);box-shadow:var(--sh-1)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:24px}
+.logo img{height:40px;width:auto}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.menu > li{position:relative}
+.menu > li > a,.menu > li > button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;font:500 .95rem/1 var(--font-h);color:var(--ink);background:none;border:0;cursor:pointer}
+.menu > li > a:hover,.menu > li > button:hover{background:var(--blue-50);color:var(--blue)}
+.menu a[aria-current="page"]{color:var(--blue)}
+.menu svg.i{width:16px;height:16px;transition:transform .2s}
+.dd{position:absolute;top:calc(100% + 8px);left:0;min-width:270px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);padding:8px;list-style:none;margin:0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s var(--ease),transform .18s var(--ease),visibility .18s}
+.has-dd.open .dd{opacity:1;visibility:visible;transform:none}
+.has-dd.open > button svg.i{transform:rotate(180deg)}
+.dd a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--ink);font-weight:600;font-size:.94rem}
+.dd a:hover{background:var(--bg)}
+.dd .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--blue-50);color:var(--blue)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.burger{display:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center;color:var(--navy)}
+.burger svg.i{width:22px;height:22px}
+
+/* hero */
+.hero{position:relative;padding:72px 0 88px;overflow:hidden;background:
+  radial-gradient(900px 500px at 100% 0%,#E3F0FA 0%,rgba(227,240,250,0) 60%),
+  linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,1.4rem + 3.2vw,3.6rem);letter-spacing:-.02em;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .lead{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:32px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:0}
+.ticks li{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--ink);font-size:.95rem}
+.ticks svg.i{color:#0E8A5F;width:20px;height:20px}
+.hero-media{position:relative}
+.hero-media .photo{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-2);aspect-ratio:4/4.3;background:#dfe7f0}
+.hero-media .photo img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.float{position:absolute;background:#fff;border-radius:var(--r);box-shadow:var(--sh-2);padding:14px 18px;display:flex;gap:12px;align-items:center}
+.float .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.float strong{display:block;font:600 1rem/1.2 var(--font-h);color:var(--ink)}
+.float span{font-size:.85rem;color:var(--muted)}
+.float.f1{left:-28px;bottom:40px}
+.float.f1 .ic{background:#E7F6EF;color:#0E8A5F}
+.float.f2{right:-18px;top:28px}
+.float.f2 .ic{background:var(--blue-50);color:var(--blue)}
+
+/* clients */
+.clients{padding:40px 0 8px}
+.clients p{text-align:center;font:600 .82rem/1 var(--font-h);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;list-style:none;padding:0;margin:0}
+.logos li{background:#fff;border:1px solid var(--line);border-radius:var(--r);height:96px;display:grid;place-items:center;padding:6px 14px;overflow:hidden}
+.logos img{max-height:84px;width:auto;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.05);opacity:.75;transition:filter .25s,opacity .25s}
+.logos li:hover img{filter:none;opacity:1}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-media{position:relative}
+.about-media img{border-radius:var(--r-lg);box-shadow:var(--sh-2);aspect-ratio:1/1;object-fit:cover;width:100%}
+.about-media .badge{position:absolute;right:-20px;bottom:-20px;background:var(--navy);color:#fff;border-radius:var(--r);padding:20px 22px;max-width:220px;box-shadow:var(--sh-2)}
+.about-media .badge strong{display:block;font:700 1.1rem/1.3 var(--font-h);margin-bottom:4px}
+.about-media .badge span{font-size:.88rem;color:#C9D6EA}
+.checks{list-style:none;padding:0;margin:24px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--ink)}
+.checks .dot{width:24px;height:24px;border-radius:50%;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;flex:none;margin-top:1px}
+.checks .dot svg.i{width:14px;height:14px;stroke-width:2.6}
+.link-arrow{display:inline-flex;align-items:center;gap:6px;font:600 .95rem/1 var(--font-h);color:var(--blue);min-height:44px}
+.link-arrow svg.i{width:18px;height:18px;transition:transform .2s var(--ease)}
+.link-arrow:hover svg.i{transform:translateX(3px)}
+
+/* services */
+.services{background:#fff;border-block:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{position:relative;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 24px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s,background .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:#cfe0ef;background:#fff}
+.svc .ic{width:56px;height:56px;border-radius:16px;background:var(--navy);color:#fff;display:grid;place-items:center;margin-bottom:22px}
+.svc .ic svg.i{width:26px;height:26px}
+.svc h3{font-size:1.2rem;margin-bottom:6px}
+.svc .tag{font-weight:600;color:var(--ink);font-size:.95rem;margin-bottom:10px}
+.svc p{font-size:.95rem;color:var(--muted);flex:1}
+.svc .link-arrow::after{content:"";position:absolute;inset:0;border-radius:inherit}
+
+/* values (dark) */
+.values{background:var(--navy);color:#C9D6EA;position:relative;overflow:hidden}
+.values::before{content:"";position:absolute;width:640px;height:640px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(6,106,171,.45),rgba(6,106,171,0) 65%)}
+.values .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.values h2{color:#fff;font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem)}
+.values .eyebrow{color:#8EC5EC}
+.values .intro p{font-size:1.075rem}
+.values .intro .btn{margin-top:12px}
+.val-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.val{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:26px}
+.val .ic{width:46px;height:46px;border-radius:12px;background:rgba(142,197,236,.14);color:#8EC5EC;display:grid;place-items:center;margin-bottom:18px}
+.val h3{color:#fff;font-size:1.08rem;margin-bottom:8px}
+.val p{font-size:.93rem;margin:0;color:#B9C8DE}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s;list-style:none;padding:0;margin:0}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;position:relative}
+.step .n{font:700 .85rem/1 var(--font-h);color:var(--coral);letter-spacing:.06em;margin-bottom:14px;display:block}
+.step h3{font-size:1.15rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.faq-aside{position:sticky;top:110px}
+.help{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.help h3{font-size:1.05rem;margin-bottom:6px}
+.help p{font-size:.93rem;color:var(--muted)}
+.help .row{display:flex;flex-wrap:wrap;gap:10px}
+.acc{display:grid;gap:12px}
+.acc details{background:#fff;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,box-shadow .2s}
+.acc details[open]{border-color:#cfe0ef;box-shadow:var(--sh-1)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font:600 1.02rem/1.4 var(--font-h);color:var(--ink);min-height:56px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .pm{width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none;transition:transform .25s var(--ease),background .2s}
+.acc details[open] summary .pm{transform:rotate(45deg);background:var(--blue-50);color:var(--blue)}
+.acc summary .pm svg.i{width:16px;height:16px}
+.acc .ans{padding:0 22px 20px;color:var(--muted)}
+.acc .ans p{margin:0}
+
+/* contact */
+.contact{background:#fff;border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:stretch}
+.info{background:var(--navy);color:#C9D6EA;border-radius:var(--r-lg);padding:40px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.info::after{content:"";position:absolute;width:380px;height:380px;right:-160px;bottom:-160px;border-radius:50%;border:60px solid rgba(255,255,255,.04)}
+.info h2{color:#fff;font-size:clamp(1.6rem,1.2rem + 1.5vw,2.2rem)}
+.info .eyebrow{color:#8EC5EC}
+.info ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:22px}
+.info li{display:flex;gap:14px;align-items:flex-start}
+.info li .ic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);color:#8EC5EC;display:grid;place-items:center;flex:none}
+.info li small{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#8FA3C0;margin-bottom:2px}
+.info li a,.info li address{color:#fff;font-style:normal;font-weight:600;word-break:break-word}
+.info li a:hover{text-decoration:underline}
+.info .wa{margin-top:auto;padding-top:28px}
+form.quote{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font:600 .9rem/1.3 var(--font-h);color:var(--ink)}
+.field label .req{color:#B42318}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:50px;padding:12px 14px;transition:border-color .2s,background .2s,box-shadow .2s}
+.field textarea{min-height:130px;resize:vertical}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#c6d3e2}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(6,106,171,.15)}
+.field .err{font-size:.85rem;color:#B42318;display:none;align-items:center;gap:6px}
+.field .err svg.i{width:16px;height:16px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#B42318}
+.field.invalid .err{display:flex}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.form-foot small{color:var(--muted);font-size:.86rem}
+.notice{grid-column:1/-1;display:none;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:#E7F6EF;color:#0B5F42;font-weight:600}
+.notice.show{display:flex}
+
+/* footer */
+footer.site{background:#0A1A33;color:#9FB1CB;padding:72px 0 28px;font-size:.95rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px}
+footer .logo{display:inline-block;background:#fff;border-radius:12px;padding:8px 14px}
+footer .logo img{height:36px}
+footer h4{color:#fff;font-size:1rem;margin-bottom:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+footer a{color:#C9D6EA}
+footer a:hover{color:#fff}
+.f-about p{margin:18px 0 20px;max-width:340px}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#fff;transition:background .2s}
+.social a:hover{background:var(--blue)}
+.f-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.86rem}
+
+/* mobile sticky CTA */
+.m-cta{display:none}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1080px){
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .values .wrap,.faq .wrap{grid-template-columns:1fr;gap:40px}
+  .faq-aside{position:static}
+}
+@media (max-width:920px){
+  .menu,.nav-cta .btn-ghost{display:none}
+  .burger{display:grid}
+  .menu.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px 20px;box-shadow:var(--sh-2);max-height:calc(100dvh - 76px);overflow:auto}
+  .menu.open > li > a,.menu.open > li > button{width:100%;justify-content:space-between;min-height:52px;font-size:1.02rem}
+  .dd{position:static;box-shadow:none;border:0;padding:0 0 0 8px;display:none;opacity:1;visibility:visible;transform:none}
+  .has-dd.open .dd{display:block}
+  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr;gap:48px}
+  .hero{padding-top:48px}
+  .hero-media{max-width:560px}
+  .about-media{order:-1;max-width:560px}
+  .about-media .badge{right:16px;bottom:-24px}
+  .steps{grid-template-columns:1fr}
+  .topbar .tb-l span:nth-child(2){display:none}
+}
+@media (max-width:640px){
+  .sec{padding:72px 0}
+  .topbar .tb-r{display:none}
+  .nav-cta .btn-primary{display:none}
+  .svc-grid,.val-grid,.checks,form.quote,.f-grid{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(2,1fr)}
+  .float.f1{left:12px;bottom:12px}
+  .float.f2{display:none}
+  .info{padding:28px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .m-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+  .m-cta .btn{flex:1}
+  body{padding-bottom:72px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 4.5 4h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-chef" viewBox="0 0 24 24"><path d="M6 13.9A4 4 0 0 1 7.5 6a5 5 0 0 1 9 0A4 4 0 0 1 18 13.9V21H6z"/><path d="M6 17h12"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1 2.4-.5 4.8-2 5.8-3.9"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.2-1.8-1-1 .8A4 4 0 0 1 10.2 11l.8-1-1-1.8z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-l">
+      <span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Island-wide service across Singapore</span>
+      <span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Booking within 24–48 hours</span>
+    </div>
+    <div class="tb-r">
+      <a href="tel:+6591465447"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+65 9146 5447</a>
+      <a href="mailto:sales_enquiry@octojet.com.sg"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>sales_enquiry@octojet.com.sg</a>
+    </div>
+  </div>
+</div>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Octo Jet home"><img src="assets/logo.png" alt="Octo Jet" width="218" height="83"></a>
+    <nav aria-label="Main">
+      <ul class="menu" id="menu">
+        <li><a href="/" aria-current="page">Home</a></li>
+        <li><a href="/about-us/">About Us</a></li>
+        <li class="has-dd">
+          <button type="button" aria-expanded="false" aria-controls="dd-services">Our Services <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <ul class="dd" id="dd-services">
+            <li><a href="/commercial-cleaning/"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>Commercial Cleaning</a></li>
+            <li><a href="/office-cleaning/"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span>Office Cleaning</a></li>
+            <li><a href="/residential-cleaning/"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></span>Residential Cleaning</a></li>
+            <li><a href="/restaurant-cleaning/"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chef"/></svg></span>Restaurant Cleaning</a></li>
+            <li><a href="/our-services/"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>All services</a></li>
+          </ul>
+        </li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/contact-us/">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="tel:+6591465447"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call us</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Get a free quote</a>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Commercial · Office · Restaurant · Residential</span>
+      <h1 id="hero-title">Professional cleaning services in <em>Singapore</em></h1>
+      <p class="lead">Reliable, affordable, and professional cleaning for commercial, office, restaurant, and residential spaces, delivered by a fully trained team.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contact">Get a free quote <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="https://wa.me/6591465447" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+      </div>
+      <ul class="ticks">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg>Trained &amp; insured cleaners</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg>Eco-friendly products</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg>Flexible schedules</li>
+      </ul>
+    </div>
+    <div class="hero-media">
+      <div class="photo"><img src="assets/team-retail.jpg" alt="An Octo Jet cleaner in a branded uniform wiping a ceiling air vent in a retail store" width="981" height="720" fetchpriority="high"></div>
+      <div class="float f1">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <div><strong>Background-checked</strong><span>Trained, vetted &amp; insured</span></div>
+      </div>
+      <div class="float f2">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span>
+        <div><strong>24–48 hrs</strong><span>Typical time to book</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" aria-labelledby="clients-title">
+  <div class="wrap">
+    <p id="clients-title">Clients that trust our cleaning services</p>
+    <ul class="logos">
+      <li><img src="assets/client-coldstorage.jpg" alt="Cold Storage" width="500" height="300" loading="lazy"></li>
+      <li><img src="assets/client-giant.jpg" alt="Giant" width="500" height="300" loading="lazy"></li>
+      <li><img src="assets/client-haidilao.jpg" alt="Haidilao" width="500" height="300" loading="lazy"></li>
+      <li><img src="assets/client-ippudo.jpg" alt="Ippudo" width="500" height="300" loading="lazy"></li>
+      <li><img src="assets/client-gyukaku.jpg" alt="Gyu-Kaku Japanese BBQ" width="500" height="300" loading="lazy"></li>
+      <li><img src="assets/client-bacha.jpg" alt="Bacha Coffee" width="500" height="300" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-media reveal">
+      <img src="assets/carpet.jpg" alt="A professional vacuum cleaning a carpet, leaving a visibly cleaner strip" width="640" height="640" loading="lazy">
+      <div class="badge"><strong>Homes &amp; businesses</strong><span>One trusted team for every kind of space.</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">About Octo Jet</span>
+      <h2 id="about-title" style="font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem)">A Singapore cleaning partner you can rely on</h2>
+      <p style="font-size:1.075rem">We are a Singapore-based cleaning service provider dedicated to delivering professional, affordable, and high-quality cleaning solutions for homes and businesses. Our team is fully trained and committed to keeping your space spotless.</p>
+      <ul class="checks">
+        <li><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>Fully trained team</li>
+        <li><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>Transparent pricing</li>
+        <li><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>Daily, weekly or monthly</li>
+        <li><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>Island-wide coverage</li>
+      </ul>
+      <a class="link-arrow" href="/about-us/">Learn more about us <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec services" id="services" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Our cleaning services</span>
+      <h2 id="svc-title">Cleaning tailored to the way you use your space</h2>
+      <p>From retail floors to restaurant kitchens, we match the schedule, team and method to your premises.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>
+        <h3>Commercial Cleaning</h3>
+        <p class="tag">Keep your business premises clean and professional.</p>
+        <p>From retail shops to large commercial buildings, our team delivers daily and weekly cleaning to maintain a spotless environment for your customers and staff.</p>
+        <a class="link-arrow" href="/commercial-cleaning/">Learn more<span class="sr-only"> about commercial cleaning</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="svc reveal">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span>
+        <h3>Office Cleaning</h3>
+        <p class="tag">A clean office means a healthier, more productive workplace.</p>
+        <p>Flexible packages, after-hours or scheduled daytime cleaning, tailored to your company's needs.</p>
+        <a class="link-arrow" href="/office-cleaning/">Learn more<span class="sr-only"> about office cleaning</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="svc reveal">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></span>
+        <h3>Residential Cleaning</h3>
+        <p class="tag">Enjoy a sparkling home without the hassle.</p>
+        <p>Dusting, mopping, vacuuming and sanitising by professional cleaners, so you can relax in a fresh and healthy space.</p>
+        <a class="link-arrow" href="/residential-cleaning/">Learn more<span class="sr-only"> about residential cleaning</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="svc reveal">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chef"/></svg></span>
+        <h3>Restaurant Cleaning</h3>
+        <p class="tag">Hygiene is crucial for F&amp;B businesses.</p>
+        <p>Kitchens, dining areas and restrooms, cleaned so you meet health standards and create a safe dining environment.</p>
+        <a class="link-arrow" href="/restaurant-cleaning/">Learn more<span class="sr-only"> about restaurant cleaning</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec values" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="intro">
+      <span class="eyebrow">Why choose us</span>
+      <h2 id="why-title">Looking for a trusted cleaning service in Singapore?</h2>
+      <p>We provide high-quality cleaning solutions tailored to your business or home. With trained staff, eco-friendly products, and flexible schedules, we make sure your space stays spotless and hygienic.</p>
+      <a class="btn btn-light" href="#contact">Request a quote <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="val-grid">
+      <div class="val reveal">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg></span>
+        <h3>Commitment to quality</h3>
+        <p>Spotless results with meticulous attention to detail. We hold ourselves to the highest cleaning standards, every job, every time.</p>
+      </div>
+      <div class="val reveal">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span>
+        <h3>Reliable &amp; on time</h3>
+        <p>We respect your schedule. Our team is punctual, efficient and trained to work with minimal disruption to your operations.</p>
+      </div>
+      <div class="val reveal">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+        <h3>Eco-friendly practices</h3>
+        <p>Safe, non-toxic products and sustainable methods: good for your health, and better for the planet.</p>
+      </div>
+      <div class="val reveal">
+        <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span>
+        <h3>Customer-first approach</h3>
+        <p>We listen, adapt and go the extra mile, building long-term partnerships based on trust and transparency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">How it works</span>
+      <h2 id="how-title">From enquiry to spotless in three steps</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="n">STEP 01</span><h3>Tell us about your space</h3><p>Fill in the form, call us or WhatsApp us with the type of space and how often you need cleaning.</p></li>
+      <li class="step reveal"><span class="n">STEP 02</span><h3>Get a detailed quote</h3><p>Our team sends a clear, itemised quotation that fits your requirements and schedule.</p></li>
+      <li class="step reveal"><span class="n">STEP 03</span><h3>We get to work</h3><p>Cleaning can usually start within 24–48 hours, anywhere in Singapore.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="faq-aside">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title" style="font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem)">Frequently asked questions</h2>
+      <p style="color:var(--muted)">Everything you need to know before booking.</p>
+      <div class="help">
+        <h3>Still have a question?</h3>
+        <p>Our team is happy to help. Reach us directly.</p>
+        <div class="row">
+          <a class="btn btn-primary btn-sm" href="tel:+6591465447"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+          <a class="btn btn-ghost btn-sm" href="https://wa.me/6591465447" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="acc">
+      <details open><summary>What types of cleaning services do you provide?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>We offer commercial, office, restaurant, and residential cleaning services across Singapore.</p></div></details>
+      <details><summary>Do you bring your own cleaning equipment and supplies?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>No. Clients provide their own cleaning tools and cleaning chemicals, and our trained team brings the expertise.</p></div></details>
+      <details><summary>Are your cleaners trained and insured?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Yes. All our cleaners are professionally trained, background-checked, and covered by insurance.</p></div></details>
+      <details><summary>How quickly can I book your cleaning service?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>We can usually arrange cleaning within 24–48 hours, depending on your location and requirements.</p></div></details>
+      <details><summary>What areas in Singapore do you serve?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>We provide cleaning services across the entire island, covering all residential and commercial districts.</p></div></details>
+      <details><summary>How can I request a quotation?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Fill out our <a href="#contact">online form</a>, call us, or <a href="https://wa.me/6591465447" target="_blank" rel="noopener">WhatsApp us</a> directly, and our team will provide a detailed quote.</p></div></details>
+      <details><summary>How long does a cleaning session usually take?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>It depends on the size of the space and the type of service. A standard office clean may take 2–3 hours, while a deep residential clean may take longer.</p></div></details>
+      <details><summary>Can your team handle large commercial spaces?<span class="pm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><div class="ans"><p>Absolutely. We serve offices, retail outlets, warehouses, and other large properties with scalable cleaning solutions.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <aside class="info" aria-label="Contact details">
+      <span class="eyebrow">Get in touch</span>
+      <h2 id="contact-title">Request your free quote</h2>
+      <p>Tell us about your space and we'll get back to you with a detailed quotation.</p>
+      <ul>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><small>Call</small><a href="tel:+6591465447">+65 9146 5447</a></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><div><small>Email</small><a href="mailto:sales_enquiry@octojet.com.sg">sales_enquiry@octojet.com.sg</a></div></li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg></span><div><small>Office</small><address><a href="https://www.google.com/maps/search/2%20Jurong%20East%20Street%2021%20Singapore%20609601" target="_blank" rel="noopener">2 Jurong East Street 21, IMM Building, #04-33U, Singapore 609601</a></address></div></li>
+      </ul>
+      <div class="wa"><a class="btn btn-light" href="https://wa.me/6591465447" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a></div>
+    </aside>
+
+    <form class="quote" id="quote" novalidate aria-describedby="form-note">
+      <div class="notice" id="form-ok" role="status" aria-live="polite"><svg class="i" aria-hidden="true"><use href="#i-check-c"/></svg><span>Thanks! Your email app should open with your enquiry ready to send.</span></div>
+      <div class="field">
+        <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+        <span class="err" id="e-name"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Please enter your name.</span>
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+65" required pattern="[+0-9 ()-]{8,}" aria-describedby="e-phone">
+        <span class="err" id="e-phone"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Enter a phone number with at least 8 digits.</span>
+      </div>
+      <div class="field">
+        <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+        <span class="err" id="e-email"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Enter a valid email, e.g. name@company.com.</span>
+      </div>
+      <div class="field">
+        <label for="f-service">Service needed</label>
+        <select id="f-service" name="service">
+          <option>Commercial cleaning</option>
+          <option>Office cleaning</option>
+          <option>Residential cleaning</option>
+          <option>Restaurant cleaning</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" placeholder="Size of the space, how often you need cleaning, preferred start date…"></textarea>
+      </div>
+      <div class="form-foot">
+        <small id="form-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required. We usually reply within one working day.</small>
+        <button class="btn btn-primary" type="submit">Send enquiry <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-about">
+        <a class="logo" href="/" aria-label="Octo Jet home"><img src="assets/logo.png" alt="Octo Jet" width="218" height="83" loading="lazy"></a>
+        <p>Cleaning services for F&amp;B, hotels, commercial, offices and residential. We listen to your needs and offer reliable, efficient and flexible solutions for your business and home.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/profile.php?id=61566542667509" target="_blank" rel="noopener" aria-label="Octo Jet on Facebook"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/octojetcleaning/" target="_blank" rel="noopener" aria-label="Octo Jet on Instagram"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/commercial-cleaning/">Commercial Cleaning</a></li>
+          <li><a href="/office-cleaning/">Office Cleaning</a></li>
+          <li><a href="/residential-cleaning/">Residential Cleaning</a></li>
+          <li><a href="/restaurant-cleaning/">Restaurant Cleaning</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/our-services/">Our Services</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+6591465447">+65 9146 5447</a></li>
+          <li><a href="mailto:sales_enquiry@octojet.com.sg">sales_enquiry@octojet.com.sg</a></li>
+          <li>2 Jurong East Street 21, IMM Building, #04-33U, Singapore 609601</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="yr">2026</span> Octo-Jet Building Maintenance Services Pte Ltd. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="m-cta">
+  <a class="btn btn-ghost" href="https://wa.me/6591465447" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn-primary" href="#contact">Free quote</a>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // sticky header shadow
+  var hdr = document.querySelector('header.site');
+  var onScroll = function(){ hdr.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // mobile menu
+  var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+  }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+
+  // services dropdown (click + hover on desktop, Esc to close)
+  var dd = document.querySelector('.has-dd'), ddBtn = dd.querySelector('button');
+  function setDD(open){ dd.classList.toggle('open', open); ddBtn.setAttribute('aria-expanded', open); }
+  ddBtn.addEventListener('click', function(){ setDD(!dd.classList.contains('open')); });
+  var fine = window.matchMedia('(hover:hover) and (min-width:921px)');
+  dd.addEventListener('mouseenter', function(){ if (fine.matches) setDD(true); });
+  dd.addEventListener('mouseleave', function(){ if (fine.matches) setDD(false); });
+  document.addEventListener('click', function(e){ if (!dd.contains(e.target)) setDD(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (dd.classList.contains('open')) { setDD(false); ddBtn.focus(); }
+    if (menu.classList.contains('open')) { setMenu(false); burger.focus(); }
+  });
+
+  // reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el, i){ el.style.transitionDelay = (i % 4) * 40 + 'ms'; io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  // form: validate on blur & submit; send via mailto until a backend is wired up
+  var form = document.getElementById('quote');
+  function check(input){
+    var f = input.closest('.field'), ok = input.checkValidity();
+    f.classList.toggle('invalid', !ok);
+    input.setAttribute('aria-invalid', !ok);
+    return ok;
+  }
+  form.querySelectorAll('[required]').forEach(function(inp){
+    inp.addEventListener('blur', function(){ if (inp.value) check(inp); });
+    inp.addEventListener('input', function(){ if (inp.closest('.field').classList.contains('invalid')) check(inp); });
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = null;
+    form.querySelectorAll('[required]').forEach(function(inp){ if (!check(inp) && !bad) bad = inp; });
+    if (bad) { bad.focus(); return; }
+    var d = new FormData(form);
+    var body = 'Name: ' + d.get('name') + '\nPhone: ' + d.get('phone') + '\nEmail: ' + d.get('email') +
+               '\nService: ' + d.get('service') + '\n\n' + (d.get('message') || '');
+    window.location.href = 'mailto:sales_enquiry@octojet.com.sg?subject=' +
+      encodeURIComponent('Quote request: ' + d.get('service')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('form-ok').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

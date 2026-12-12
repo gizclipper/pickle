@@ -1,0 +1,37 @@
+/* Tailwind v4. Its preflight sits in @layer base, so the kit's unlayered system.css wins over it;
+   utilities are used only for page CSS the kit leaves to the page (system.md: inside a visual).
+   Theme names are prefixed (oj-) so nothing here can shadow the kit's own custom properties. */
+@import "tailwindcss" prefix(tw);
+@source not "../.taste-skill";
+@source not "../shots";
+@source not "../public/assets";
+
+@theme inline {
+  --color-oj-ink: var(--p-ink);
+  --color-oj-muted: var(--p-muted);
+  --color-oj-ground: var(--p-bg);
+  --color-oj-surface: var(--p-surface);
+  --color-oj-accent: var(--p-accent);
+}
+
+/* Page CSS: the client's wordmark sits in the kit's .nav__logo (24px tall by the kit). On a narrow
+   phone the bar also holds the main button and the menu button, so the logo steps down to its mark. */
+@media (max-width: 639px) {
+  .nav__logo img { height: 20px; }
+}
+
+/* Services list (page CSS, per the client's review): the four rows share the photograph's full
+   height, so the list and the picture start and end on the same lines; each service name is set
+   in the display face at the h3 size, with its line and its schedule under it. */
+@media (min-width: 1024px) {
+  #services [data-peek] > .rows { display: flex; flex-direction: column; }
+  #services [data-peek] > .rows > li { flex: 1 1 0; align-content: center; padding-block: var(--s-5); }
+  #services [data-peek] > .rows > li:first-child { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+}
+#services .rows > li { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-2); }
+#services .rows__name { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+#services .rows > li > p { max-width: 52ch; }
+#services .rows__value { align-self: baseline; font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 639px) {
+  #services .rows__value { grid-row: auto; grid-column: 1; justify-self: start; }
+}
