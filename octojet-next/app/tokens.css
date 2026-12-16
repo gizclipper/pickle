@@ -1,0 +1,149 @@
+/* Octo Jet — generated from tokens.json */
+:root, [data-theme="light"] {
+  --navy-700: #1e3b6d; /* Octo Navy — the wordmark colour. Headings, nav, footer slabs and the brand's big blocks. 11:1 with white text. */
+  --navy-900: #0f2140; /* Deep navy. Footer and hero overlays; text ink in light theme. */
+  --jet-500: #ea452f; /* Jet Orange — the logo's 'C' crescent. Identity accents, icons, highlights and large shapes. Not for white body text (3.9:1); use action for buttons. */
+  --action: #d63a22; /* Primary CTA fill (Book a clean, Contact us). White text on light (4.7:1), navy-900 text on dark (7.2:1). */
+  --action-hover: #b92f1a; /* Hover/pressed state of the primary CTA. */
+  --on-action: #ffffff; /* Text and icons on action fills. */
+  --aqua-500: #12a4b8; /* Rinse Aqua — the fresh, just-cleaned accent. Bubbles, illustrations, progress, decorative fills. Not for text on light (3:1). */
+  --aqua-700: #0e7c8c; /* Aqua for text, links and icons on surfaces (4.7:1 light, 9.2:1 dark). */
+  --aqua-100: #e3f5f7; /* Aqua tint — selected rows, info banners, feature-card backgrounds. */
+  --surface-page: #f5fafb; /* Page background: a faint cool white, like a freshly wiped surface. */
+  --surface-card: #ffffff; /* Cards, forms, header bar. */
+  --surface-tint: #e6f4f6; /* Alternating sections and quiet panels. */
+  --ink: #0f2140; /* Primary text on surface-page and surface-card (15:1 / 16:1). */
+  --ink-muted: #4e5d73; /* Secondary text, captions, helper text (6.4:1 / 7.5:1). */
+  --on-brand: #ffffff; /* Text on navy-700 and navy-900 blocks. */
+  --border: #d5dee6; /* Hairlines, card borders and dividers. */
+  --border-strong: #8a9ab0; /* Input borders and focus-adjacent outlines (3:1 non-text). */
+  --focus: #12a4b8; /* Focus ring, 2px outside the control. */
+  --success: #1a7f52; /* Booking confirmed, job completed. */
+  --danger: #b3261e; /* Errors and destructive actions. Kept distinct from Jet Orange by lightness and by always pairing with an icon. */
+  --shadow-sm: 0 1px 2px rgba(15,33,64,0.06), 0 1px 3px rgba(15,33,64,0.08); /* Inputs, header bar. */
+  --shadow-md: 0 8px 24px rgba(15,33,64,0.08); /* Cards at rest. */
+  --shadow-lg: 0 20px 48px rgba(15,33,64,0.14); /* Card hover, floating booking bar. */
+}
+[data-theme="dark"] {
+  --navy-700: #2f5dae;
+  --navy-900: #0a1424;
+  --jet-500: #f2604b;
+  --action: #ff7a66;
+  --action-hover: #ff9483;
+  --on-action: #0a1424;
+  --aqua-500: #3cc8da;
+  --aqua-700: #3cc8da;
+  --aqua-100: #11304a;
+  --surface-page: #0a1424;
+  --surface-card: #13233d;
+  --surface-tint: #1a2e4d;
+  --ink: #eef4f8;
+  --ink-muted: #a6b4c6;
+  --on-brand: #ffffff;
+  --border: #2a3d5c;
+  --border-strong: #5b7090;
+  --focus: #3cc8da;
+  --success: #4ade95;
+  --danger: #ff8a80;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
+  --shadow-lg: 0 20px 48px rgba(0,0,0,0.55);
+}
+:root {
+  --space-1: 4px; /* Icon-to-text gaps. */
+  --space-2: 8px; /* Tight stacks, badge padding. */
+  --space-3: 12px; /* Input padding, list gaps. */
+  --space-4: 16px; /* Default gap; button horizontal padding is space-5. */
+  --space-5: 24px; /* Card padding, button horizontal padding. */
+  --space-6: 32px; /* Grid gutters. */
+  --space-7: 48px; /* Between blocks inside a section. */
+  --space-8: 64px; /* Section padding on mobile. */
+  --space-9: 96px; /* Section padding on desktop — generous air reads as 'clean'. */
+  --radius-sm: 8px; /* Inputs, small chips. */
+  --radius-md: 14px; /* Buttons (non-pill), menus. */
+  --radius-lg: 24px; /* Cards and images. */
+  --radius-xl: 40px; /* Hero panels and feature blocks. */
+  --radius-pill: 999px; /* Primary buttons, badges, bubbles. */
+  --font-display: "Plus Jakarta Sans", "Avenir Next", system-ui, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-display-xl: 800 64px/68px var(--font-display); /* Hero headline, one per page. */
+  --text-display-l: 800 48px/54px var(--font-display); /* Section openers and landing heroes on smaller pages. */
+  --text-heading-1: 700 36px/42px var(--font-display); /* Page-section titles. */
+  --text-heading-2: 700 28px/34px var(--font-display); /* Sub-section titles. */
+  --text-heading-3: 700 20px/28px var(--font-display); /* Card titles, FAQ questions. */
+  --text-body-l: 400 18px/28px var(--font-sans); /* Hero subheads and intro paragraphs. */
+  --text-body: 400 16px/24px var(--font-sans); /* Default paragraph text. */
+  --text-small: 400 14px/20px var(--font-sans); /* Captions, helper text, card meta. */
+  --text-label: 600 13px/16px var(--font-sans); /* Eyebrows, badges and button-adjacent labels, set in uppercase. */
+  --text-button: 600 16px/20px var(--font-sans); /* Button text. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 68px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.display-l {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 54px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 42px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.heading-2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.heading-3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body-l {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.button {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}

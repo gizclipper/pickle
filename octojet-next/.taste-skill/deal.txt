@@ -1,5 +1,0 @@
-nav-mega
-footer-columns
-close-photo
-surface-pairs
-arrow
