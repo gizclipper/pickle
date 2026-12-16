@@ -65,7 +65,7 @@
   --radius-xl: 40px; /* Hero panels and feature blocks. */
   --radius-pill: 999px; /* Primary buttons, badges, bubbles. */
   --font-display: "Plus Jakarta Sans", "Avenir Next", system-ui, sans-serif;
-  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Rethink Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --text-display-xl: 800 64px/68px var(--font-display); /* Hero headline, one per page. */
   --text-display-l: 800 48px/54px var(--font-display); /* Section openers and landing heroes on smaller pages. */
   --text-heading-1: 700 36px/42px var(--font-display); /* Page-section titles. */
