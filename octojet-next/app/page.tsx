@@ -1,21 +1,19 @@
-import { About, Faq, Footer, Hero, Nav, Quote, Services, Work } from "./sections";
+import { CampaignPromos } from "./campaign-ui";
+import { About, Clients, Hero, Quote, Services, Work } from "./sections";
 
-// Plan (tasteskill, service): hero (photo) · services (peek-list, a crew photo per row) ·
-// about (word-highlight statement) · work (four crew photos on the surface band, then the clients) ·
-// faq (open answers) · quote (the form beside a crew photo) · footer.closing (close-photo, columns).
+// Home: hero · the running campaign's promotion, if any (campaigns.ts) · services (residential and commercial cards, each linking to its page) · the
+// outlets we clean for · about (trust points) · work (crew photos) · quote. The header, footer
+// and floating WhatsApp button come from the layout.
 export default function Home() {
   return (
     <>
-      <Nav />
-      <main id="top">
-        <Hero />
-        <Services />
-        <About />
-        <Work />
-        <Faq />
-        <Quote />
-      </main>
-      <Footer />
+      <Hero />
+      <CampaignPromos />
+      <Services />
+      <Clients />
+      <About />
+      <Work />
+      <Quote />
     </>
   );
 }
