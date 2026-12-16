@@ -2,9 +2,9 @@
 // (December 2026). No prices, reviews or figures beyond the ones the client states.
 
 export const contact = {
-  phoneDisplay: "+65 9146 5447",
-  phoneHref: "tel:+6591465447",
-  whatsapp: "https://wa.me/6591465447",
+  phoneDisplay: "+65 87427866",
+  phoneHref: "tel:+6587427866",
+  whatsapp: "https://wa.me/6587427866",
   email: "mailto:sales_enquiry@octojet.com.sg",
   emailDisplay: "sales_enquiry@octojet.com.sg",
   // Street and district only on the page.
