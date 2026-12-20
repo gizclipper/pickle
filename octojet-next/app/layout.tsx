@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./tokens.css";
 import "./globals.css";
 import { CampaignBars, CampaignHead } from "./campaign-ui";
-import { FloatingWhatsApp, Footer, Nav } from "./sections";
+import { Footer, Nav } from "./sections";
 
 // Styled with the Octo Jet design system ("Octo Jet" folder): tokens.css is copied from it
 // unchanged; globals.css carries its component classes (oj-btn, oj-badge, oj-card, oj-field)
@@ -15,7 +15,6 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  icons: { icon: "/favicon.png" },
   openGraph: { type: "website", title, description },
   twitter: { card: "summary_large_image" },
   // canonical: add alternates.canonical once the client's domain is confirmed.
@@ -47,7 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Nav />
         <main id="main">{children}</main>
         <Footer />
-        <FloatingWhatsApp />
+        {/* FloatingWhatsApp is rendered by each page: residential pages pre-fill its message. */}
       </body>
     </html>
   );

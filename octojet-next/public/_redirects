@@ -1,0 +1,6 @@
+# Old service URLs → their replacements (301). Netlify / Cloudflare Pages format.
+# The static stubs in /services/<old>.html cover any other host.
+/services/deep-cleaning   /services/spring-cleaning          301
+/services/sofa-mattress   /services/sofa-cleaning            301
+/services/curtain         /services/curtain-blind-cleaning   301
+/services/carpet          /services/carpet-cleaning          301

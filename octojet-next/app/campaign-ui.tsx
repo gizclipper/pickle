@@ -1,44 +1,21 @@
 import type { ReactNode } from "react";
-import { CAMPAIGN_MODE, campaigns, type Campaign, type Motif } from "./campaigns";
 import { photos } from "./content";
 import CopyCode from "./copy-code";
+import { getSiteContent, type Campaign, type Motif } from "./data";
 
 /* How campaigns reach the page. The site is static, so every campaign's bar, hero copy and promo
    are in the HTML, hidden. A small script in <head> runs before the page paints: it picks the
-   campaign (preview link, then CAMPAIGN_MODE, then today's date in Singapore) and sets
+   campaign (preview link, then site_settings.campaign_mode, then today's date in Singapore) and sets
    <html data-campaign="key">. CSS generated below shows that campaign's blocks, hides the
    defaults and applies its colours. Without JavaScript the normal page shows. */
 
-/* ---------------------------------------------------------------- build-time checks */
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const KEY = /^[a-z0-9-]+$/;
-const HEX = /^#[0-9a-fA-F]{6}$/;
-{
-  const seen = new Set<string>();
-  const fail = (c: Campaign, msg: string) => { throw new Error(`campaigns.ts: "${c.key}": ${msg}`); };
-  for (const c of campaigns) {
-    if (!KEY.test(c.key)) fail(c, "the key may only use lowercase letters, numbers and dashes.");
-    if (seen.has(c.key)) fail(c, "this key is used twice.");
-    seen.add(c.key);
-    for (const d of [c.start, c.end, c.promo?.ends]) {
-      if (d !== undefined && (!DATE.test(d) || Number.isNaN(Date.parse(d)))) fail(c, `"${d}" is not a date like 2027-02-06.`);
-    }
-    if (c.end < c.start) fail(c, `ends (${c.end}) before it starts (${c.start}).`);
-    for (const [name, v] of Object.entries(c.theme)) {
-      if (name !== "motif" && !HEX.test(v)) fail(c, `theme.${name} "${v}" is not a colour like #b91c1c.`);
-    }
-    if (c.hero.image && !(c.hero.image in photos)) fail(c, `hero.image "${c.hero.image}" is not a photo in content.ts.`);
-  }
-  if (CAMPAIGN_MODE !== "auto" && CAMPAIGN_MODE !== "off" && !seen.has(CAMPAIGN_MODE)) {
-    throw new Error(`campaigns.ts: CAMPAIGN_MODE "${CAMPAIGN_MODE}" is not "auto", "off" or a campaign key.`);
-  }
-}
+// Campaigns come from Supabase (app/data.ts); the database checks keys, dates and colours.
 
 /* ---------------------------------------------------------------- <head>: the picker script and the CSS */
-function pickerScript() {
+function pickerScript(campaigns: Campaign[], mode: string) {
   const list = campaigns.map((c) => [c.key, c.start, c.end]);
   return `(function(){try{
-var L=${JSON.stringify(list)},M=${JSON.stringify(CAMPAIGN_MODE)},k=null;
+var L=${JSON.stringify(list)},M=${JSON.stringify(mode)},k=null;
 var q=new URLSearchParams(location.search).get("campaign");
 if(q){try{sessionStorage.setItem("oj-campaign",q)}catch(e){}}else{try{q=sessionStorage.getItem("oj-campaign")}catch(e){}}
 var m=q||M;
@@ -49,7 +26,7 @@ if(k)document.documentElement.setAttribute("data-campaign",k);
 }catch(e){}})();`;
 }
 
-function campaignCss() {
+function campaignCss(campaigns: Campaign[]) {
   const rules = [
     // Hidden by default; the active campaign's blocks show as if their wrapper were not there.
     `.cb{display:none}`,
@@ -65,11 +42,12 @@ function campaignCss() {
   return rules.join("\n");
 }
 
-export function CampaignHead() {
+export async function CampaignHead() {
+  const { campaigns, campaignMode } = await getSiteContent();
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: pickerScript() }} />
-      <style dangerouslySetInnerHTML={{ __html: campaignCss() }} />
+      <script dangerouslySetInnerHTML={{ __html: pickerScript(campaigns, campaignMode) }} />
+      <style dangerouslySetInnerHTML={{ __html: campaignCss(campaigns) }} />
     </>
   );
 }
@@ -98,7 +76,8 @@ export function MotifIcon({ motif, size = 18 }: { motif: Motif; size?: number })
 }
 
 /* ---------------------------------------------------------------- announcement bar (every page) */
-export function CampaignBars() {
+export async function CampaignBars() {
+  const { campaigns } = await getSiteContent();
   return (
     <>
       {campaigns.filter((c) => c.bar).map((c) => (
@@ -117,7 +96,8 @@ export function CampaignBars() {
 }
 
 /* ---------------------------------------------------------------- home hero: copy and photo per campaign */
-export function CampaignHeroCopy({ renderButtons }: { renderButtons: (button?: { label: string; href: string }) => ReactNode }) {
+export async function CampaignHeroCopy({ renderButtons }: { renderButtons: (button?: { label: string; href: string }) => ReactNode }) {
+  const { campaigns } = await getSiteContent();
   return (
     <>
       {campaigns.map((c) => (
@@ -134,7 +114,8 @@ export function CampaignHeroCopy({ renderButtons }: { renderButtons: (button?: {
   );
 }
 
-export function CampaignHeroImages() {
+export async function CampaignHeroImages() {
+  const { campaigns } = await getSiteContent();
   return (
     <>
       {campaigns.filter((c) => c.hero.image).map((c) => {
@@ -154,7 +135,8 @@ function formatDate(d: string) {
   return new Date(`${d}T00:00:00+08:00`).toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Singapore" });
 }
 
-export function CampaignPromos() {
+export async function CampaignPromos() {
+  const { campaigns } = await getSiteContent();
   return (
     <>
       {campaigns.filter((c) => c.promo).map((c) => {

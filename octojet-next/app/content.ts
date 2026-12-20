@@ -18,7 +18,7 @@ export const contact = {
 
 // Icon names map to the line icons in sections.tsx.
 export type IconName =
-  | "home" | "sofa" | "sparkles" | "curtain" | "carpet"
+  | "home" | "sofa" | "sparkles" | "curtain" | "carpet" | "box" | "hammer" | "bed"
   | "utensils" | "cart" | "building" | "calendar";
 
 export type Photo = { src: string; srcSet: string; w: number; h: number; alt: string; pos?: string };
@@ -36,15 +36,20 @@ export const photos = {
   ceiling: { src: "/img/work-ceiling-737.webp", srcSet: "/img/work-ceiling-737.webp 737w", w: 737, h: 1600, alt: "A cleaner in a hard hat and harness on a scaffold tower, cleaning a high ceiling", pos: "50% 30%" },
 } satisfies Record<string, Photo>;
 
+export type ResidentialTemplate = "deep" | "upholstery" | "housekeeping";
+
 export type Service = {
   key: string;
   name: string;
   line: string;
   icon: IconName;
-  /** Service page: an opening paragraph, what the crew covers, and a photograph. */
-  intro: string;
-  includes: string[];
   photo: Photo;
+  /** Residential pages only: which page layout (app/residential) renders it. Their copy
+      lives in app/residential/config/<key>.ts, so they have no intro or includes here. */
+  template?: ResidentialTemplate;
+  /** Commercial service page: an opening paragraph and what the crew covers. */
+  intro?: string;
+  includes?: string[];
 };
 
 export type ServiceGroup = { key: "residential" | "commercial"; name: string; line: string; img: Photo; services: Service[] };
@@ -56,41 +61,14 @@ export const serviceGroups: ServiceGroup[] = [
     line: "Homes, condos and HDB flats, cleaned room by room.",
     img: photos.residential,
     services: [
-      {
-        key: "housekeeping", name: "Housekeeping", icon: "home",
-        line: "A part-time maid for the general upkeep of your home.",
-        intro: "A trained cleaner who comes in on a schedule that suits you, weekly or a few times a month, and keeps your home in order between deep cleans.",
-        includes: ["Dusting and wiping of surfaces and furniture", "Sweeping, vacuuming and mopping of floors", "Kitchen and bathroom cleaning", "Tidying of bedrooms and living areas"],
-        photo: photos.cabinet,
-      },
-      {
-        key: "sofa-mattress", name: "Sofa & mattress cleaning", icon: "sofa",
-        line: "Fabric and upholstery cleaned of dust, stains and odour.",
-        intro: "Sofas and mattresses hold on to dust, sweat and spills. We clean them in your home, so the pieces you sit and sleep on are fresh again.",
-        includes: ["Fabric, leather and upholstered sofas", "Mattresses of every size", "Treatment of spots and stains", "Removal of dust and odour"],
-        photo: photos.condo,
-      },
-      {
-        key: "deep-cleaning", name: "Deep cleaning", icon: "sparkles",
-        line: "A top-to-bottom clean for move-ins, move-outs and spring cleans.",
-        intro: "A thorough clean of every room, out to the balcony: the corners, tops and insides a regular clean leaves alone. Good before you move in, after you move out, or once a year.",
-        includes: ["Every room, from ceiling fans to skirting", "Kitchen cabinets, appliances and tiles", "Bathrooms scrubbed and sanitised", "Windows, grilles and balcony glass"],
-        photo: photos.windows,
-      },
-      {
-        key: "curtain", name: "Curtain cleaning", icon: "curtain",
-        line: "Curtains taken down, cleaned and rehung.",
-        intro: "Curtains collect dust from every open window. We take them down, clean them and hang them back up, so you don't have to climb a ladder.",
-        includes: ["Taking down and rehanging", "Day curtains, night curtains and sheers", "Removal of dust and odour", "Homes and offices"],
-        photo: photos.residential,
-      },
-      {
-        key: "carpet", name: "Carpet cleaning", icon: "carpet",
-        line: "Rugs and carpets cleaned deep into the fibres.",
-        intro: "Vacuuming only lifts the surface. We clean rugs and carpets deep into the fibres, lifting the dirt, stains and smells that settle in over time.",
-        includes: ["Rugs and wall-to-wall carpet", "Treatment of spots and stains", "Removal of dust and odour", "Homes and offices"],
-        photo: photos.condo,
-      },
+      { key: "housekeeping", name: "Housekeeping", icon: "home", template: "housekeeping", line: "A part-time cleaner for 2, 3 or 4 hours.", photo: photos.cabinet },
+      { key: "spring-cleaning", name: "Spring cleaning", icon: "sparkles", template: "deep", line: "A team deep cleans your lived-in home in one visit.", photo: photos.windows },
+      { key: "move-in-out-cleaning", name: "Move in / out cleaning", icon: "box", template: "deep", line: "Every cabinet in an empty home, ready for move-in or handover.", photo: photos.condo },
+      { key: "post-renovation-cleaning", name: "Post renovation cleaning", icon: "hammer", template: "deep", line: "Fine renovation dust off every surface and track.", photo: photos.condo },
+      { key: "sofa-cleaning", name: "Sofa cleaning", icon: "sofa", template: "upholstery", line: "Deep foam extraction for sofas of every size.", photo: photos.condo },
+      { key: "mattress-cleaning", name: "Mattress cleaning", icon: "bed", template: "upholstery", line: "Deep foam extraction, from baby cot to super king.", photo: photos.cabinet },
+      { key: "carpet-cleaning", name: "Carpet cleaning", icon: "carpet", template: "upholstery", line: "Loose rugs by size, wall-to-wall by quote.", photo: photos.condo },
+      { key: "curtain-blind-cleaning", name: "Curtain and blind cleaning", icon: "curtain", template: "upholstery", line: "Steamed on the rail, $20 a piece.", photo: photos.residential },
     ],
   },
   {
@@ -135,7 +113,16 @@ export const allServices = serviceGroups.flatMap((g) => g.services.map((s) => ({
 
 export const serviceHref = (key: string) => `/services/${key}`;
 
-// How a job goes, from the facts octojet.net states.
+/** Old service URLs and the page that replaced each one (static redirect stubs). */
+export const movedServices: Record<string, string> = {
+  "deep-cleaning": "spring-cleaning",
+  "sofa-mattress": "sofa-cleaning",
+  curtain: "curtain-blind-cleaning",
+  carpet: "carpet-cleaning",
+};
+
+// How a commercial job goes, from the facts octojet.net states. Residential pages use
+// their own booking steps (app/residential).
 export const steps = [
   { title: "Tell us about the space", line: "Send a WhatsApp message or fill in the form: the service, the space and how often." },
   { title: "Get a detailed quote", line: "Every space is different, so we quote each job after hearing about it." },

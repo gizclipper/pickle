@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { clients, contact, serviceGroups, serviceHref, steps, trust, work, type IconName, type Photo, type Service, type ServiceGroup } from "./content";
 import { CampaignHeroCopy, CampaignHeroImages } from "./campaign-ui";
+import type { Faq, FaqBlock, PriceItem, ServicePrices } from "./data";
 import MobileMenu from "./mobile-menu";
-import { formatPrice, type ServicePrices } from "./prices";
 import { Badge, Button, ServiceCard, TextField } from "./ui";
 
 export const PRIMARY = "Get a free quote";
@@ -17,12 +17,18 @@ const NAV_LINKS = [
 
 /* ---------------------------------------------------------------- icons */
 // Rounded 2px-stroke line icons (Lucide), as the design system asks.
-const PATHS: Record<IconName | "shield" | "clock" | "pin" | "phone" | "mail" | "arrow" | "check", ReactNode> = {
+type ExtraIcon = "shield" | "clock" | "pin" | "phone" | "mail" | "arrow" | "check" | "tag" | "wrench" | "repeat" | "x" | "plug";
+export type IconKey = IconName | ExtraIcon;
+
+const PATHS: Record<IconKey, ReactNode> = {
   home: (<><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></>),
   sofa: (<><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M4 18v2M20 18v2M12 4v9" /></>),
   sparkles: (<><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z" /><path d="M20 3v4M22 5h-4" /></>),
   curtain: (<><path d="M3 3h18" /><path d="M5 3c0 6 1 12 3 18H4" /><path d="M19 3c0 6-1 12-3 18h4" /><path d="M9 3c0 4 .5 8 2 12M15 3c0 4-.5 8-2 12" /></>),
   carpet: (<><rect x="5" y="4" width="14" height="16" rx="1.5" /><rect x="8.5" y="7.5" width="7" height="9" rx="1" /><path d="M7 2v2M10 2v2M14 2v2M17 2v2M7 20v2M10 20v2M14 20v2M17 20v2" /></>),
+  box: (<><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="m7.5 4.27 9 5.15" /></>),
+  hammer: (<><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9" /><path d="m18 15 4-4" /><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" /></>),
+  bed: (<><path d="M2 4v16" /><path d="M2 8h18a2 2 0 0 1 2 2v10" /><path d="M2 17h20" /><path d="M6 8v9" /></>),
   utensils: (<><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></>),
   cart: (<><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></>),
   building: (<><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /><path d="M10 6h4M10 10h4M10 14h4M10 18h4" /></>),
@@ -34,6 +40,11 @@ const PATHS: Record<IconName | "shield" | "clock" | "pin" | "phone" | "mail" | "
   mail: (<><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></>),
   arrow: (<path d="M5 12h14M13 6l6 6-6 6" />),
   check: (<path d="M20 6 9 17l-5-5" />),
+  tag: (<><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r="1" /></>),
+  wrench: (<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />),
+  repeat: (<><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></>),
+  x: (<path d="M18 6 6 18M6 6l12 12" />),
+  plug: (<><path d="M12 22v-5" /><path d="M9 8V2M15 8V2" /><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></>),
 };
 
 export function Icon({ name, size = 24 }: { name: keyof typeof PATHS; size?: number }) {
@@ -53,7 +64,7 @@ function Chevron() {
 }
 
 // The official WhatsApp logo (green), kept from the old icon kit.
-function WhatsAppLogo({ size = 20 }: { size?: number }) {
+export function WhatsAppLogo({ size = 20 }: { size?: number }) {
   return <img src="/img/whatsapp.svg" alt="" width={size} height={size} className="wa-logo" />;
 }
 
@@ -75,7 +86,7 @@ function Logo({ footer = false }: { footer?: boolean }) {
   );
 }
 
-function SectionHead({ id, eyebrow, title, lead }: { id: string; eyebrow: string; title: string; lead?: string }) {
+export function SectionHead({ id, eyebrow, title, lead }: { id: string; eyebrow: string; title: string; lead?: string }) {
   return (
     <div className="section-head">
       <p className="label eyebrow">{eyebrow}</p>
@@ -85,7 +96,7 @@ function SectionHead({ id, eyebrow, title, lead }: { id: string; eyebrow: string
   );
 }
 
-function Img({ photo, sizes, eager = false, className }: { photo: Photo; sizes: string; eager?: boolean; className?: string }) {
+export function Img({ photo, sizes, eager = false, className }: { photo: Photo; sizes: string; eager?: boolean; className?: string }) {
   return (
     <img
       className={className}
@@ -165,7 +176,7 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-h">
       <div className="container hero__grid">
-        {/* The normal hero copy; a running campaign (campaigns.ts) swaps in its own. */}
+        {/* The normal hero copy; a running campaign (Supabase `campaigns`) swaps in its own. */}
         <div className="cb-default">
           <div className="hero__text">
             <div className="badge-row">
@@ -271,7 +282,7 @@ export function About() {
   );
 }
 
-function TrustList() {
+export function TrustList() {
   return (
     <ul className="about__points">
       {trust.map((t) => (
@@ -319,7 +330,7 @@ export function ServiceHero({ service, group }: { service: Service; group: Servi
           <div className="hero__text">
             <Badge icon={<Icon name={service.icon} size={14} />}>{group.name}</Badge>
             <h1 id="hero-h" className="display-l">{service.name}</h1>
-            <p className="body-l muted">{service.intro}</p>
+            <p className="body-l muted">{service.intro ?? service.line}</p>
             <div className="btn-row">
               <Button href="#quote">{PRIMARY}<Icon name="arrow" size={18} /></Button>
               <Button variant="outline" href={contact.whatsapp} external icon={<WhatsAppLogo />}>WhatsApp us</Button>
@@ -344,7 +355,7 @@ export function ServiceDetails({ service, tint = false }: { service: Service; ti
         <div className="details__card">
           <h2 id="details-h" className="heading-2">What&rsquo;s included</h2>
           <ul className="checklist">
-            {service.includes.map((item) => (
+            {(service.includes ?? []).map((item) => (
               <li key={item}>
                 <span className="checklist__tick"><Icon name="check" size={16} /></span>
                 {item}
@@ -372,7 +383,14 @@ export function ServiceDetails({ service, tint = false }: { service: Service; ti
   );
 }
 
-/* ---------------------------------------------------------------- service page: services & prices (from prices.ts) */
+/* ---------------------------------------------------------------- service page: services & prices (Supabase `site_price_items`) */
+/** "S$90", "From S$90 / visit", or "Quote on request". */
+function formatPrice(item: PriceItem): string {
+  if (item.price === undefined) return "Quote on request";
+  const amount = `S$${item.price.toLocaleString("en-SG", { minimumFractionDigits: item.price % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+  return `${item.from ? "From " : ""}${amount}${item.unit ? ` / ${item.unit}` : ""}`;
+}
+
 export function PriceList({ service, list, tint = false }: { service: Service; list?: ServicePrices; tint?: boolean }) {
   if (!list || list.items.length === 0) return null;
   return (
@@ -393,6 +411,53 @@ export function PriceList({ service, list, tint = false }: { service: Service; l
         <p className="price-note small muted">
           {list.note ? `${list.note} ` : ""}
           <a href="#quote">Ask for a quote</a> or <a href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp us</a> for your space.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- FAQ (Supabase `site_faqs`): home page and service pages */
+// Each question is a <details>: it opens and closes without JavaScript, by mouse, touch or keyboard.
+// Residential pages pass `blocks` (from app/residential/policies.ts) to render site_faqs.block after
+// the answer, and `whatsapp` so the closing line points at their own pre-filled message.
+const BLOCK_IDS: Partial<Record<FaqBlock, string>> = {
+  cancellation_standard: "faq-cancel",
+  cancellation_housekeeping: "faq-cancel",
+  damage_claims: "faq-damage",
+};
+
+export function Faqs({
+  faqs, service, tint = false, blocks, openFirst = false, whatsapp,
+}: {
+  faqs?: Faq[]; service?: Service; tint?: boolean;
+  blocks?: Partial<Record<FaqBlock, ReactNode>>; openFirst?: boolean; whatsapp?: string;
+}) {
+  if (!faqs || faqs.length === 0) return null;
+  return (
+    <section className={`section ${tint ? "section--tint" : ""}`} id="faq" aria-labelledby="faq-h">
+      <div className="container">
+        <SectionHead id="faq-h" eyebrow={service ? service.name : "FAQ"} title="Frequently asked questions" />
+        <div className="faq-list">
+          {faqs.map((f, i) => (
+            <details key={f.question} className="faq" id={f.block ? BLOCK_IDS[f.block] : undefined} open={openFirst && i === 0}>
+              <summary className="faq__q">
+                <span>{f.question}</span>
+                <span className="faq__icon" aria-hidden="true" />
+              </summary>
+              <div className="faq__a">
+                {f.answer.split(/\n\s*\n/).map((para, j) => <p key={j}>{para}</p>)}
+                {f.block && blocks?.[f.block]}
+              </div>
+            </details>
+          ))}
+        </div>
+        <p className="price-note small muted">
+          {whatsapp ? (
+            <>Another question? <a href={whatsapp} target="_blank" rel="noopener">Ask us on WhatsApp</a>.</>
+          ) : (
+            <>Another question? <a href="#quote">Ask us in the form</a> or <a href={contact.whatsapp} target="_blank" rel="noopener">on WhatsApp</a>.</>
+          )}
         </p>
       </div>
     </section>
@@ -521,9 +586,9 @@ export function Footer() {
 }
 
 /* ---------------------------------------------------------------- floating WhatsApp button */
-export function FloatingWhatsApp() {
+export function FloatingWhatsApp({ href = contact.whatsapp, className }: { href?: string; className?: string }) {
   return (
-    <a className="wa-float" href={contact.whatsapp} target="_blank" rel="noopener" aria-label={`Chat with Octo Jet on WhatsApp, ${contact.phoneDisplay}`}>
+    <a className={`wa-float ${className ?? ""}`} href={href} target="_blank" rel="noopener" aria-label={`Chat with Octo Jet on WhatsApp, ${contact.phoneDisplay}`}>
       <WhatsAppLogo size={56} />
       <span className="wa-float__label">WhatsApp us</span>
     </a>
