@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { clients, contact, serviceGroups, serviceHref, steps, trust, work, type IconName, type Photo, type Service, type ServiceGroup } from "./content";
 import { CampaignHeroCopy, CampaignHeroImages } from "./campaign-ui";
 import type { Faq, FaqBlock, PriceItem, ServicePrices } from "./data";
+import HeaderBook from "./header-book";
 import MobileMenu from "./mobile-menu";
 import { Badge, Button, ServiceCard, TextField } from "./ui";
 
@@ -68,7 +69,7 @@ export function WhatsAppLogo({ size = 20 }: { size?: number }) {
   return <img src="/img/whatsapp.svg" alt="" width={size} height={size} className="wa-logo" />;
 }
 
-/* The phone number with the WhatsApp logo, opening a WhatsApp chat. Used in the top bar and footer. */
+/* The phone number with the WhatsApp logo, opening a WhatsApp chat. Used in the footer. */
 function WhatsAppNumber({ className }: { className?: string }) {
   return (
     <a className={`wa-number ${className ?? ""}`} href={contact.whatsapp} target="_blank" rel="noopener" aria-label={`WhatsApp ${contact.phoneDisplay}`}>
@@ -150,7 +151,7 @@ export function Nav() {
           ))}
         </nav>
         <div className="nav__actions">
-          <WhatsAppNumber className="nav__wa" />
+          <HeaderBook />
           <Button variant="secondary" size="sm" href="#quote" className="nav__cta">{PRIMARY}</Button>
           <MobileMenu
             groups={serviceGroups.map((g) => ({ name: g.name, links: g.services.map((s) => ({ label: s.name, href: serviceHref(s.key) })) }))}
@@ -272,7 +273,7 @@ export function About() {
           <div className="about__text">
             <p className="label eyebrow eyebrow--light">About Octo Jet</p>
             <h2 id="about-h" className="heading-2">
-              A Jurong East cleaning company that fits each job around your hours: after closing, or at a set time in the day.
+              A professional cleaning company that fits each job around your hours: after closing, or at a set time in the day.
             </h2>
           </div>
           <TrustList />
@@ -417,6 +418,24 @@ export function PriceList({ service, list, tint = false }: { service: Service; l
   );
 }
 
+/* ---------------------------------------------------------------- "Show more" on phones */
+// Long lists show their first items on phones, with a button for the rest. No JavaScript: a
+// visually hidden checkbox sits just before the list; items past the limit carry `more__item`,
+// and CSS (globals.css, "show more") hides them until it is ticked. Desktop shows everything.
+export function ShowMore({ id, hidden, label, children }: { id: string; hidden: number; label: string; children: ReactNode }) {
+  if (hidden <= 0) return <>{children}</>;
+  return (
+    <>
+      <input type="checkbox" id={id} className="more__toggle" aria-label={label} />
+      {children}
+      <label htmlFor={id} className="more__btn" aria-hidden="true">{label}</label>
+    </>
+  );
+}
+
+/** className for item i of a list that shows `limit` items on phones. */
+export const moreItem = (i: number, limit?: number) => (limit !== undefined && i >= limit ? "more__item" : "");
+
 /* ---------------------------------------------------------------- FAQ (Supabase `site_faqs`): home page and service pages */
 // Each question is a <details>: it opens and closes without JavaScript, by mouse, touch or keyboard.
 // Residential pages pass `blocks` (from app/residential/policies.ts) to render site_faqs.block after
@@ -428,19 +447,22 @@ const BLOCK_IDS: Partial<Record<FaqBlock, string>> = {
 };
 
 export function Faqs({
-  faqs, service, tint = false, blocks, openFirst = false, whatsapp,
+  faqs, service, tint = false, blocks, openFirst = false, whatsapp, phoneLimit,
 }: {
   faqs?: Faq[]; service?: Service; tint?: boolean;
   blocks?: Partial<Record<FaqBlock, ReactNode>>; openFirst?: boolean; whatsapp?: string;
+  /** On phones, show this many questions and a "Show all" button for the rest. */
+  phoneLimit?: number;
 }) {
   if (!faqs || faqs.length === 0) return null;
   return (
     <section className={`section ${tint ? "section--tint" : ""}`} id="faq" aria-labelledby="faq-h">
       <div className="container">
         <SectionHead id="faq-h" eyebrow={service ? service.name : "FAQ"} title="Frequently asked questions" />
+        <ShowMore id="faq-more" hidden={phoneLimit ? faqs.length - phoneLimit : 0} label={`Show all ${faqs.length} questions`}>
         <div className="faq-list">
           {faqs.map((f, i) => (
-            <details key={f.question} className="faq" id={f.block ? BLOCK_IDS[f.block] : undefined} open={openFirst && i === 0}>
+            <details key={f.question} className={`faq ${moreItem(i, phoneLimit)}`} id={f.block ? BLOCK_IDS[f.block] : undefined} open={openFirst && i === 0}>
               <summary className="faq__q">
                 <span>{f.question}</span>
                 <span className="faq__icon" aria-hidden="true" />
@@ -452,6 +474,7 @@ export function Faqs({
             </details>
           ))}
         </div>
+        </ShowMore>
         <p className="price-note small muted">
           {whatsapp ? (
             <>Another question? <a href={whatsapp} target="_blank" rel="noopener">Ask us on WhatsApp</a>.</>

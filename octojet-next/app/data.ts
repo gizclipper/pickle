@@ -164,6 +164,9 @@ type AddonDbRow = { service_key: string; name: string; price_cents: number; unit
 /* ---------------------------------------------------------------- load once per build */
 let loading: Promise<SiteContent> | undefined;
 
+/** Different on every build: see the comment where the Supabase client is created. */
+const BUILD_ID = `${Date.now()}`;
+
 /** Everything the site shows from Supabase. Fetched once and shared by every page. */
 export function getSiteContent(): Promise<SiteContent> {
   return (loading ??= load());
@@ -178,7 +181,14 @@ async function load(): Promise<SiteContent> {
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) fail("set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in .env.local (see app/data.ts).");
 
-  const db = createClient(url, key, { auth: { persistSession: false } });
+  // Next keeps fetch responses in .next/cache/fetch-cache and, without this, replays them on the
+  // next build (hosts restore that folder), so Supabase edits would not show. The cache key
+  // includes the headers, so a per-build header means every build reads Supabase afresh.
+  // (cache: "no-store" is not an option: it makes the pages dynamic, which static export refuses.)
+  const db = createClient(url, key, {
+    auth: { persistSession: false },
+    global: { headers: { "x-octojet-build": BUILD_ID } },
+  });
   const priceTable = (table: string) => db.from(table).select("*").eq("active", true).order("sort_order");
   const [settings, campaignRows, pageRows, faqRows, addonRows, ...priceRows] = await Promise.all([
     db.from("site_settings").select("campaign_mode").maybeSingle(),

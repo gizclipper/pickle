@@ -147,6 +147,5 @@ export const clients = [
 // Trust points, from the facts the old FAQ stated.
 export const trust = [
   { icon: "shield", title: "Trained & insured", line: "Every cleaner is background-checked and covered." },
-  { icon: "clock", title: "Starts in 24–48 hours", line: "Most jobs begin within two days of your enquiry." },
   { icon: "pin", title: "Island-wide", line: "Homes and businesses anywhere in Singapore." },
 ] as const;

@@ -41,7 +41,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <CampaignHead />
       </head>
-      <body>
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla's cz-shortcut-listen) add
+          attributes to <body> before React loads. Only this element's own attributes are exempt. */}
+      <body suppressHydrationWarning>
         <CampaignBars />
         <Nav />
         <main id="main">{children}</main>

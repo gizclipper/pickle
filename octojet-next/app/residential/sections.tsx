@@ -5,14 +5,16 @@
 import type { ReactNode } from "react";
 import { allServices, serviceHref, type Service } from "../content";
 import type { Faq, FaqBlock, ResidentialKey, SiteContent } from "../data";
-import { Faqs, FloatingWhatsApp, Icon, Img, SectionHead, TrustList, WhatsAppLogo } from "../sections";
+import { Faqs, FloatingWhatsApp, Icon, Img, moreItem, SectionHead, ShowMore, TrustList, WhatsAppLogo } from "../sections";
 import { Badge, Button } from "../ui";
 import { configs } from "./config";
 import { money } from "./format";
 import { blockText, cancellationHousekeeping, cancellationStandard, damageClaims, promises, springVsRegular, type PolicyTable } from "./policies";
 import { HomeSizeTable } from "./pricing/home-size-table";
 import { HourlyPlans, HousekeepingSticky } from "./pricing/hourly-plans";
-import { ItemSizeCards, type SizeCard } from "./pricing/item-size-cards";
+import { ItemSizeCards } from "./pricing/item-size-cards";
+import { cardOptions, curtainCards, homeSizeOptions, type PickOption, type SizeCard } from "./pricing/options";
+import { PickSticky } from "./pricing/pick";
 import { PerPiece } from "./pricing/per-piece";
 import type { Item, ResidentialConfig, Section } from "./types";
 import { waLink } from "./whatsapp";
@@ -20,6 +22,9 @@ import { OpenFaqOnHash } from "./open-faq";
 import "./residential.css";
 
 const DEEP: ResidentialKey[] = ["spring-cleaning", "move-in-out-cleaning", "post-renovation-cleaning"];
+
+/** On phones, long lists show this many items, then a "Show more" button. */
+const PHONE = { list: 5, faqs: 6 };
 
 /* ---------------------------------------------------------------- prices: "From $49" for the hero and sticky bar */
 function fromPrice(key: ResidentialKey, content: SiteContent): string {
@@ -63,10 +68,19 @@ function sizeCards(key: ResidentialKey, content: SiteContent): SizeCard[] {
   }
 }
 
+/** The rows a visitor can select on this page, for the sticky bar (housekeeping has its own). */
+function pickOptions(key: ResidentialKey, content: SiteContent, service: string): PickOption[] {
+  const addons = content.addons[key];
+  if (DEEP.includes(key)) return homeSizeOptions(content.residential[key as "spring-cleaning"], service, key === "move-in-out-cleaning", addons);
+  if (key === "curtain-blind-cleaning") return cardOptions(curtainCards(content.residential[key]), service);
+  if (key === "housekeeping") return [];
+  return cardOptions(sizeCards(key, content), service, addons);
+}
+
 /* ---------------------------------------------------------------- hero */
 function Hero({ config, service, from, wa }: { config: ResidentialConfig; service: Service; from: string; wa: string }) {
   return (
-    <section className="hero hero--service" aria-labelledby="hero-h">
+    <section className="hero hero--service hero--res" aria-labelledby="hero-h">
       <div className="container">
         <nav className="crumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
@@ -84,7 +98,7 @@ function Hero({ config, service, from, wa }: { config: ResidentialConfig; servic
             <p className="r-hero__from"><strong>{from}</strong> · {config.hero.fromLabel}</p>
             <div className="btn-row">
               <Button href="#prices">See prices<Icon name="arrow" size={18} /></Button>
-              <Button variant="outline" href={wa} external icon={<WhatsAppLogo />}>Book on WhatsApp</Button>
+              <Button variant="outline" href={wa} external icon={<WhatsAppLogo />}><span className="r-hide-phone">Book on </span>WhatsApp</Button>
             </div>
           </div>
           <div className="hero__media">
@@ -101,7 +115,7 @@ function Hero({ config, service, from, wa }: { config: ResidentialConfig; servic
 function Strip({ items }: { items: ResidentialConfig["strip"] }) {
   return (
     <section className="r-strip" aria-label="At a glance">
-      <ul className="container r-strip__list">
+      <ul className="container r-strip__list r-scroll">
         {items.map((s) => (
           <li key={s.title}>
             <span className="r-icon"><Icon name={s.icon} size={20} /></span>
@@ -163,11 +177,11 @@ function Ground({ id, tint, label, children }: { id?: string; tint: boolean; lab
   );
 }
 
-function Checklist({ items }: { items: string[] }) {
+function Checklist({ items, limit }: { items: string[]; limit?: number }) {
   return (
     <ul className="checklist">
-      {items.map((i) => (
-        <li key={i}>
+      {items.map((i, n) => (
+        <li key={i} className={moreItem(n, limit)}>
           <span className="checklist__tick"><Icon name="check" size={16} /></span>
           {i}
         </li>
@@ -184,7 +198,7 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
         <Ground tint={tint} label={id}>
           <SectionHead id={id} eyebrow="Why clean it" title={section.title} lead={section.lead} />
           <ul className="r-chips">{section.chips.map((c) => <li key={c}>{c}</li>)}</ul>
-          <div className="r-grid r-grid--3">
+          <div className="r-grid r-grid--3 r-scroll">
             {section.cards.map((c) => (
               <article key={c.title} className="oj-card">
                 <div className="oj-card__icon"><Icon name="check" /></div>
@@ -206,7 +220,7 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
       return (
         <Ground tint={tint} label={id}>
           <SectionHead id={id} eyebrow={section.eyebrow} title={section.title} lead={section.lead} />
-          <div className={`r-grid ${section.items.length === 4 ? "r-grid--4" : "r-grid--3"}`}>
+          <div className={`r-grid ${section.items.length === 4 ? "r-grid--4" : "r-grid--3"} r-scroll`}>
             {section.items.map((s) => {
               const svc = allServices.find((x) => x.key === s.key)!;
               const here = s.key === current;
@@ -230,7 +244,7 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
       return (
         <Ground tint={tint} label={id}>
           <SectionHead id={id} eyebrow={section.eyebrow} title={section.title} lead={section.lead} />
-          <div className={`r-grid ${section.rooms.length > 4 ? "r-grid--3" : "r-grid--4"}`}>
+          <div className={`r-grid ${section.rooms.length > 4 ? "r-grid--3" : "r-grid--4"} r-scroll`}>
             {section.rooms.map((r) => (
               <div key={r.title} className="r-panel">
                 <h3 className="r-panel__title">{r.title}</h3>
@@ -246,14 +260,16 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
       return (
         <Ground tint={tint} label={id}>
           <SectionHead id={id} eyebrow="Not included" title="What we don't do" lead="So nobody is surprised on the day." />
-          <ul className="r-xlist">
-            {section.items.map((i) => (
-              <li key={i.text}>
-                <span className="r-xlist__x"><Icon name="x" size={14} /></span>
-                <span>{i.text}{i.note && <small>{i.note}</small>}</span>
-              </li>
-            ))}
-          </ul>
+          <ShowMore id={`more-${n}`} hidden={section.items.length - PHONE.list} label={`Show all ${section.items.length}`}>
+            <ul className="r-xlist">
+              {section.items.map((i, k) => (
+                <li key={i.text} className={moreItem(k, PHONE.list)}>
+                  <span className="r-xlist__x"><Icon name="x" size={14} /></span>
+                  <span>{i.text}{i.note && <small>{i.note}</small>}</span>
+                </li>
+              ))}
+            </ul>
+          </ShowMore>
           {section.link && <p className="r-help"><a href={section.link.href}>{section.link.label} →</a></p>}
         </Ground>
       );
@@ -261,7 +277,9 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
       return (
         <Ground tint={tint} label={id}>
           <SectionHead id={id} eyebrow="Before we come" title="What to have ready" lead={section.lead} />
-          <div className="r-panel r-panel--wide"><Checklist items={section.items} /></div>
+          <ShowMore id={`more-${n}`} hidden={section.items.length - PHONE.list} label={`Show all ${section.items.length}`}>
+            <div className="r-panel r-panel--wide"><Checklist items={section.items} limit={PHONE.list} /></div>
+          </ShowMore>
         </Ground>
       );
     case "prepKit":
@@ -319,7 +337,7 @@ function Promises({ config, tint }: { config: ResidentialConfig; tint: boolean }
   return (
     <Ground tint={tint} label="promise-h">
       <SectionHead id="promise-h" eyebrow="Our promise" title="What you can count on" />
-      <div className={`r-grid ${config.promise.length === 3 ? "r-grid--3" : "r-grid--4"}`}>
+      <div className={`r-grid ${config.promise.length === 3 ? "r-grid--3" : "r-grid--4"} r-scroll`}>
         {config.promise.map((k) => {
           const p = promises[k];
           return (
@@ -421,19 +439,13 @@ function Final({ config, wa, tint }: { config: ResidentialConfig; wa: string; ti
   );
 }
 
-function StickyBar({ config, content, from, wa }: { config: ResidentialConfig; content: SiteContent; from: string; wa: string }) {
+function StickyBar({ config, content, from, wa, service }: { config: ResidentialConfig; content: SiteContent; from: string; wa: string; service: string }) {
   return (
     <div className="r-sticky" role="region" aria-label="Book">
       {config.key === "housekeeping" ? (
         <HousekeepingSticky rows={content.residential.housekeeping} />
       ) : (
-        <>
-          <span className="r-sticky__text">
-            <strong>{from}</strong>
-            <small>{config.stickyLine}</small>
-          </span>
-          <Button href={wa} external size="sm">Book on WhatsApp</Button>
-        </>
+        <PickSticky options={pickOptions(config.key, content, service)} from={from} line={config.stickyLine} href={wa} />
       )}
     </div>
   );
@@ -454,20 +466,20 @@ export function ResidentialPage({ serviceKey, content }: { serviceKey: Residenti
     (t) => <BookingSteps key="how" config={config} tint={t} />,
     (t) => <Promises key="promise" config={config} tint={t} />,
     (t) => <Trust key="trust" tint={t} />,
-    (t) => <Faqs key="faq" faqs={faqs} service={service} tint={t} blocks={faqBlockViews} openFirst whatsapp={wa} />,
+    (t) => <Faqs key="faq" faqs={faqs} service={service} tint={t} blocks={faqBlockViews} openFirst whatsapp={wa} phoneLimit={PHONE.faqs} />,
     (t) => <Final key="final" config={config} wa={wa} tint={t} />,
   ];
 
   return (
-    <>
+    <div className="r-page">
       <Hero config={config} service={service} from={from} wa={wa} />
       <Strip items={config.strip} />
       {blocks.map((b, i) => b(i % 2 === 0))}
-      <StickyBar config={config} content={content} from={from} wa={wa} />
+      <StickyBar config={config} content={content} from={from} wa={wa} service={service.name.toLowerCase()} />
       <FloatingWhatsApp href={wa} className="wa-float--residential" />
       <OpenFaqOnHash />
       {faqs.length > 0 && <FaqJsonLd faqs={faqs} />}
-    </>
+    </div>
   );
 }
 

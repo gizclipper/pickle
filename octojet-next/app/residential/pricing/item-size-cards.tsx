@@ -1,12 +1,12 @@
-// Mattress, sofa and carpet: one card per size.
+// Mattress, sofa and carpet: one card per size. Tap a card to select it for the sticky bar
+// (pick.tsx); its Book button books it directly.
 
 import type { Addon } from "../../data";
 import { Button } from "../../ui";
 import { duration, money } from "../format";
-import { itemRowMessage, quoteMessage } from "../whatsapp";
 import { AddOnsBox, MinimumNote, SizeGuide } from "./boxes";
-
-export type SizeCard = { label: string; spec?: string; minutes?: number; price?: number; quote: boolean; quoteLine: string };
+import { cardHref, type SizeCard } from "./options";
+import { PickCard } from "./pick";
 
 export function ItemSizeCards({ cards, addons, service, sizeGuide }: { cards: SizeCard[]; addons?: Addon[]; service: string; sizeGuide?: string }) {
   return (
@@ -23,22 +23,22 @@ export function ItemSizeCards({ cards, addons, service, sizeGuide }: { cards: Si
 
 export function PriceCards({ cards, addons, service }: { cards: SizeCard[]; addons?: Addon[]; service: string }) {
   return (
-    <ul className="r-cards">
-      {cards.map((c) => {
-        const priced = !c.quote && c.price !== undefined;
-        const href = priced
-          ? itemRowMessage({ service, label: c.label, price: c.price!, addons: addons ?? [] })
-          : quoteMessage({ service, label: c.label, sizeLine: c.quoteLine });
-        return (
-          <li key={c.label} className="r-card">
-            <h3 className="r-card__name">{c.label}</h3>
-            {c.spec && <p className="r-card__spec">{c.spec}</p>}
-            <p className="r-card__time">{c.minutes ? duration(c.minutes) : priced ? "" : "Priced from a photo"}</p>
-            <p className={`r-card__price ${priced ? "" : "r-card__price--quote"}`}>{priced ? money(c.price!) : "Quote"}</p>
-            <Button href={href} external size="sm" variant={priced ? "primary" : "outline"}>{priced ? "Book" : "Ask for a quote"}</Button>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <p className="r-pick-hint">Tap a size to select it, then book it from the bar below.</p>
+      <ul className="r-cards">
+        {cards.map((c) => {
+          const priced = !c.quote && c.price !== undefined;
+          return (
+            <PickCard key={c.label} id={c.label} label={`${c.label}, ${priced ? money(c.price!) : "quote"}`} className="r-card">
+              <h3 className="r-card__name">{c.label}</h3>
+              {c.spec && <p className="r-card__spec">{c.spec}</p>}
+              <p className="r-card__time">{c.minutes ? duration(c.minutes) : priced || /photo/i.test(c.spec ?? "") ? "" : "Priced from a photo"}</p>
+              <p className={`r-card__price ${priced ? "" : "r-card__price--quote"}`}>{priced ? money(c.price!) : "Quote"}</p>
+              <Button href={cardHref(c, service, addons)} external size="sm" variant="outline">{priced ? "Book" : "Ask for a quote"}</Button>
+            </PickCard>
+          );
+        })}
+      </ul>
+    </>
   );
 }

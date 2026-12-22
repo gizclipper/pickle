@@ -263,6 +263,8 @@ textarea.oj-field__input{resize:vertical;min-height:96px}
   .svc-group .oj-card__title { font-size: 17px; line-height: 24px; }
   .svc-group .oj-card__text { font-size: 15px; line-height: 22px; }
   .svc-group .oj-card__bubble { display: none; }
+  /* The link sits under the text, beside the icon, on one line. */
+  .svc-group .oj-card__link { grid-column: 2; margin-top: var(--space-1); font-size: 14px; white-space: nowrap; }
 }
 
 /* ---------------------------------------------------------------- about */
@@ -530,3 +532,28 @@ html[data-campaign] .hero { background: linear-gradient(180deg, var(--c-soft) 0%
   .promo__bubble--2 { display: none; }
 }
 @media (max-width: 767px) { .promo-wrap { padding-bottom: var(--space-7); } }
+
+/* ---------------------------------------------------------------- show more (phones) */
+/* See ShowMore in sections.tsx. Desktop shows every item; phones hide items past the limit
+   until the visually hidden checkbox before the list is ticked via its label button. */
+.more__toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.more__btn { display: none; }
+@media (max-width: 767px) {
+  .more__toggle:not(:checked) + * .more__item { display: none; }
+  .more__btn {
+    display: flex; align-items: center; justify-content: center; width: 100%; margin-top: var(--space-3);
+    padding: 12px var(--space-4); border-radius: var(--radius-pill); cursor: pointer;
+    background: var(--surface-card); border: 1.5px solid var(--border-strong);
+    font: 600 15px/20px var(--font-sans); color: var(--ink);
+  }
+  .more__toggle:checked ~ .more__btn { display: none; }
+  .more__toggle:focus-visible ~ .more__btn { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* Campaign bar: one tight line of text on phones. */
+  .cbar { font-size: 13px; line-height: 18px; }
+  .cbar__inner { padding-block: 8px; gap: 4px 8px; }
+  .cbar__inner > svg { display: none; }
+}
+
+/* Header: "Book Now" replaces the WhatsApp number. */
+.nav__book { flex: none; }

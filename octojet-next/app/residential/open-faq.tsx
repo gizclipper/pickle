@@ -8,7 +8,13 @@ export function OpenFaqOnHash() {
   useEffect(() => {
     const open = () => {
       const el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-      if (el instanceof HTMLDetailsElement) el.open = true;
+      if (!(el instanceof HTMLDetailsElement)) return;
+      if (el.classList.contains("more__item")) {
+        const toggle = document.getElementById("faq-more");
+        if (toggle instanceof HTMLInputElement) toggle.checked = true;
+      }
+      el.open = true;
+      el.scrollIntoView({ block: "start" });
     };
     open();
     window.addEventListener("hashchange", open);
