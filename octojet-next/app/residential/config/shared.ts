@@ -1,12 +1,11 @@
 // Copy shared by several residential configs. Each page still has its own config file.
 
-import { approved } from "../../owner-approvals";
 import type { IconItem, Item, Section } from "../types";
 
 /* ---------------------------------------------------------------- deep cleans: spring, move in / out, post renovation */
 export const deepStrip = (): IconItem[] => [
   { icon: "wrench", title: "We bring everything", text: "Vacuums, ladder, tools and chemicals. You just let us in." },
-  { icon: "tag", title: "One price by home size", text: approved.noCnySurcharge ? "GST included. No platform, weekend or CNY surcharge." : "GST included. No platform or weekend surcharge." },
+  { icon: "tag", title: "One price by home size", text: "GST included. No platform or weekend surcharge." },
   { icon: "clock", title: "Done in one visit", text: "A team of 3 to 6, finished within 6 hours." },
 ];
 
@@ -24,7 +23,6 @@ export const deepSiblings: Section = {
 export const deepIncluded = (extra: string): Section => ({
   kind: "included",
   accordion: true,
-  hidden: !approved.deepRoomList,
   eyebrow: "What's included",
   title: "What we clean, room by room",
   lead: "The same top-to-bottom clean for lived-in, empty and just-renovated homes.",

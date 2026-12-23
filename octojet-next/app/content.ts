@@ -1,5 +1,3 @@
-import { approved } from "./owner-approvals";
-
 // Every fact on the page, from octojet.net (December 2026) and the client's service list
 // (December 2026). No prices, reviews or figures beyond the ones the client states.
 
@@ -127,11 +125,9 @@ export const clients = [
   { file: "bacha", name: "Bacha Coffee", w: 107 },
 ];
 
-// Trust points. "Insured" and "background-checked" wait for the owners (owner-approvals.ts).
+// Trust points.
 export const trust = [
-  ...(approved.insured
-    ? [{ icon: "shield" as const, title: "Insured", line: approved.backgroundChecked ? "Every cleaner is background-checked and insured." : "Our cleaners are insured while they work." }]
-    : []),
+  { icon: "shield" as const, title: "Insured", line: "Every cleaner is background-checked and insured." },
   { icon: "clock" as const, title: "Fitted around your hours", line: "After closing, or at a set time in the day." },
   { icon: "pin" as const, title: "Island-wide", line: "Homes and businesses anywhere in Singapore." },
 ];

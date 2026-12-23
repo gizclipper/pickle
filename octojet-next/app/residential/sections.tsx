@@ -5,7 +5,6 @@
 import type { ReactNode } from "react";
 import { allServices, serviceHref, type Service } from "../content";
 import type { Faq, FaqBlock, ResidentialKey, SiteContent } from "../data";
-import { approved } from "../owner-approvals";
 import { Faqs, FloatingWhatsApp, Icon, Img, moreItem, phoneLimitFor, SectionHead, ShowMore, TrustList, WhatsAppLogo } from "../sections";
 import { Badge, Button } from "../ui";
 import { configs } from "./config";
@@ -229,7 +228,6 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
         </Ground>
       );
     case "included": {
-      if (section.hidden) return null;
       const rooms = section.rooms.filter((r) => !r.strip);
       const strips = section.rooms.filter((r) => r.strip);
       const cols = rooms.length === 3 ? "r-grid--3" : rooms.length > 4 ? "r-grid--3" : "r-grid--4";
@@ -359,8 +357,7 @@ function BookingSteps({ config, tint }: { config: ResidentialConfig; tint: boole
 }
 
 function Promises({ config, tint }: { config: ResidentialConfig; tint: boolean }) {
-  // "Insured" waits for the owners to confirm the cover (owner-approvals.ts).
-  const cards = config.promise.filter((k) => k !== "insured" || approved.insured);
+  const cards = config.promise;
   return (
     <Ground tint={tint} label="promise-h">
       <SectionHead id="promise-h" eyebrow="Our promise" title="What you can count on" />
@@ -389,7 +386,7 @@ function Trust({ tint }: { tint: boolean }) {
           <span className="bubble bubble--aqua" style={{ width: 140, height: 140, left: -56, bottom: -64 }} aria-hidden="true" />
           <div className="about__text">
             <p className="label eyebrow eyebrow--light">Why Octo Jet</p>
-            <h2 id="trust-h" className="heading-2">{approved.insured ? "Insured cleaning teams, anywhere in Singapore." : "Cleaning teams you can book anywhere in Singapore."}</h2>
+            <h2 id="trust-h" className="heading-2">Insured cleaning teams, anywhere in Singapore.</h2>
           </div>
           <TrustList />
         </div>

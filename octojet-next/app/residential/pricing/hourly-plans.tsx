@@ -4,7 +4,6 @@
 // Book button. Without JavaScript the weekly prices show.
 
 import { useState } from "react";
-import { approved } from "../../owner-approvals";
 import type { HousekeepingPlan, HousekeepingRow } from "../../data";
 import { Button } from "../../ui";
 import { money } from "../format";
@@ -36,7 +35,7 @@ export function HourlyPlans({ rows }: { rows: HousekeepingRow[] }) {
       <ul className="r-cards r-cards--3">
         {cards.map((r) => {
           const was = oneOff(r.hours);
-          const flag = approved.mostBooked && r.popular;
+          const flag = r.popular;
           return (
             <li key={r.hours} className={`r-card ${flag ? "r-card--hl" : ""}`}>
               {flag && <span className="oj-badge oj-badge--navy r-card__flag">Most booked</span>}

@@ -5,7 +5,6 @@ import type { Faq, FaqBlock } from "./data";
 import HeaderBook from "./header-book";
 import MobileMenu from "./mobile-menu";
 import FloatReveal from "./float-reveal";
-import { approved } from "./owner-approvals";
 import { Badge, Button, ServiceCard, TextField } from "./ui";
 import { bookNowLink } from "./residential/whatsapp";
 
@@ -191,7 +190,7 @@ export function Hero() {
         <div className="cb-default">
           <div className="hero__text">
             <div className="badge-row">
-              {approved.insured && <Badge icon={<Icon name="shield" size={14} />}>Insured</Badge>}
+              <Badge icon={<Icon name="shield" size={14} />}>Insured</Badge>
               <Badge tone="neutral">Island-wide</Badge>
             </div>
             <h1 id="hero-h" className="display-xl">Spotless homes and businesses, without the hassle.</h1>
@@ -241,7 +240,7 @@ export function Services() {
               </div>
             </div>
             {g.services.map((s) => (
-              <ServiceCard key={s.key} title={s.name} description={s.line} icon={<Icon name={s.icon} />} href={serviceHref(s.key)} linkLabel="View service" />
+              <ServiceCard key={s.key} title={s.name} description={s.line} icon={<Icon name={s.icon} />} href={serviceHref(s.key)} linkLabel="View service" bubbles={false} />
             ))}
           </div>
         ))}
@@ -252,7 +251,6 @@ export function Services() {
 
 /* ---------------------------------------------------------------- the outlets we clean for, featured */
 export function Clients({ tint = false }: { tint?: boolean }) {
-  if (!approved.clientLogos) return null;
   return (
     <section className={`section ${tint ? "section--tint" : ""}`} id="clients" aria-labelledby="clients-h">
       <div className="container">

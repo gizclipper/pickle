@@ -85,8 +85,7 @@ export function blockText(block: FaqBlock): string {
   }
 }
 
-/** The promise cards ("What you can count on"). "insured" shows only once the owners confirm the
-    cover (owner-approvals.ts). Damage claims stay in the FAQ. */
+/** The promise cards ("What you can count on"). Damage claims stay in the FAQ. */
 export const promises: Record<PromiseKey, { icon: IconKey; title: string; text: string; link?: { label: string; href: string } }> = {
   pricing: { icon: "tag", title: "Transparent pricing", text: "GST included. No platform, weekend or festive fees.", link: { label: "See prices", href: "#prices" } },
   supplies: { icon: "wrench", title: "Supplies provided", text: "We bring all the equipment and chemicals.", link: { label: "What to have ready", href: "#before" } },

@@ -5,7 +5,6 @@
 
 import type { Faq } from "./data";
 import { steps, type Service, type ServiceGroup } from "./content";
-import { approved } from "./owner-approvals";
 import { BookNow, Clients, Faqs, FloatingWhatsApp, Icon, Img, Quote, SectionHead, type IconKey } from "./sections";
 import { Badge } from "./ui";
 
@@ -17,7 +16,7 @@ const places: { icon: IconKey; title: string; text: string }[] = [
   { icon: "calendar", title: "Events", text: "Venues cleaned before the doors open and after the last guest." },
 ];
 
-// Waits for the owners (owner-approvals.ts: commercialTasks).
+// The "What we usually clean" cards.
 const tasks = [
   { title: "All areas", items: ["Floors vacuumed and mopped", "Surfaces dusted and wiped", "Glass doors and partitions wiped", "Bins emptied", "Door handles and switches wiped"] },
   { title: "Toilets", items: ["Toilet bowls and urinals", "Sinks, taps and mirrors", "Floors washed", "Bins emptied"] },
@@ -26,9 +25,8 @@ const tasks = [
 ];
 
 export function CommercialPage({ service, group, faqs }: { service: Service; group: ServiceGroup; faqs?: Faq[] }) {
-  // Grounds alternate after the hero, tinted first; sections that are hidden don't count.
-  const shown = { tasks: approved.commercialTasks, clients: approved.clientLogos, faq: !!faqs?.length };
-  const order = ["places", ...(shown.tasks ? ["tasks"] : []), "how", ...(shown.clients ? ["clients"] : []), ...(shown.faq ? ["faq"] : []), "quote"];
+  // Grounds alternate after the hero, tinted first; the FAQ counts only when there are questions.
+  const order = ["places", "tasks", "how", "clients", ...(faqs?.length ? ["faq"] : []), "quote"];
   const tint = (name: string) => order.indexOf(name) % 2 === 0;
   return (
     <>
@@ -76,33 +74,31 @@ export function CommercialPage({ service, group, faqs }: { service: Service; gro
         </div>
       </section>
 
-      {approved.commercialTasks && (
-        <section className={`section ${tint("tasks") ? "section--tint" : ""}`} aria-labelledby="tasks-h">
-          <div className="container">
-            <SectionHead
-              id="tasks-h"
-              eyebrow="What we clean"
-              title="What we usually clean"
-              lead="These are the usual tasks. Every place is different, so tell us what you need and we'll build the quote around it."
-            />
-            <div className="c-tasks">
-              {tasks.map((t) => (
-                <div key={t.title} className="details__card">
-                  <h3 className="heading-3">{t.title}</h3>
-                  <ul className="checklist">
-                    {t.items.map((i) => (
-                      <li key={i}><span className="checklist__tick"><Icon name="check" size={16} /></span>{i}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <p className="price-note small muted">
-              <strong>Need something else?</strong> Carpets, sofas and chairs, curtains and blinds, a one-off deep clean, or anything not listed here. Just ask.
-            </p>
+      <section className={`section ${tint("tasks") ? "section--tint" : ""}`} aria-labelledby="tasks-h">
+        <div className="container">
+          <SectionHead
+            id="tasks-h"
+            eyebrow="What we clean"
+            title="What we usually clean"
+            lead="These are the usual tasks. Every place is different, so tell us what you need and we'll build the quote around it."
+          />
+          <div className="c-tasks">
+            {tasks.map((t) => (
+              <div key={t.title} className="details__card">
+                <h3 className="heading-3">{t.title}</h3>
+                <ul className="checklist">
+                  {t.items.map((i) => (
+                    <li key={i}><span className="checklist__tick"><Icon name="check" size={16} /></span>{i}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        </section>
-      )}
+          <p className="price-note small muted">
+            <strong>Need something else?</strong> Carpets, sofas and chairs, curtains and blinds, a one-off deep clean, or anything not listed here. Just ask.
+          </p>
+        </div>
+      </section>
 
       <section className={`section ${tint("how") ? "section--tint" : ""}`} aria-labelledby="how-h">
         <div className="container">

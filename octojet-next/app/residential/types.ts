@@ -22,8 +22,6 @@ export type Section =
       extras?: string[];
       /** Phones: rows that open on tap, the first one open (instead of stacked cards). */
       accordion?: boolean;
-      /** Hidden until the owners approve it (owner-approvals.ts). */
-      hidden?: boolean;
     }
   | { kind: "notIncluded"; items: { text: string; note?: string }[]; link?: { label: string; href: string } }
   | { kind: "prep"; lead?: string; items: string[] }

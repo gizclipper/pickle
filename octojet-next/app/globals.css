@@ -231,7 +231,7 @@ textarea.oj-field__input{resize:vertical;min-height:96px}
 
 /* ---------------------------------------------------------------- services */
 .svc-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
-.svc-group + .svc-group { margin-top: var(--space-6); }
+.svc-group + .svc-group { margin-top: var(--space-4); }
 .svc-group--commercial .svc-intro { grid-column: span 2; }
 .svc-intro {
   position: relative; overflow: hidden; min-height: 220px;
@@ -544,10 +544,9 @@ html[data-campaign] .hero { background: linear-gradient(180deg, var(--c-soft) 0%
 .wa-float.wa-float--shown { opacity: 1; visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
 
-/* Home services: commercial is one card now, beside its photo. */
-.svc-group--commercial { grid-template-columns: 2fr 1fr; }
-.svc-group--commercial .svc-intro { grid-column: auto; }
-@media (max-width: 1023px) { .svc-group--commercial { grid-template-columns: 1fr 1fr; } }
+/* Home services: commercial is one card beside its photo, on the same 3 columns as residential
+   (photo over 2), so both rows line up. On tablets, photo and card share the row. */
+@media (max-width: 1023px) { .svc-group--commercial .svc-intro { grid-column: auto; } }
 @media (max-width: 639px) { .svc-group--commercial { grid-template-columns: 1fr; } }
 
 /* Commercial page (app/commercial.tsx) */
