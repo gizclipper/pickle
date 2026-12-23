@@ -1,0 +1,334 @@
+/* Residential service pages (app/residential). Design-system tokens only (tokens.css), on
+   top of the shared classes in globals.css: section, container, oj-card, oj-btn, checklist. */
+
+/* ---------------------------------------------------------------- hero */
+.r-hero__h1 em { display: block; font-style: normal; color: var(--aqua-700); }
+.hero--service .hero__text h1.r-hero__h1 { max-width: 20ch; }
+.r-hero__from { color: var(--ink-muted); }
+.r-hero__from strong { color: var(--navy-700); font: 700 20px/28px var(--font-display); }
+
+.r-icon {
+  flex: none; width: 40px; height: 40px; border-radius: var(--radius-pill);
+  display: grid; place-items: center; background: var(--aqua-100); color: var(--aqua-700);
+}
+
+/* ---------------------------------------------------------------- strip under the hero */
+.r-strip { background: var(--surface-card); border-block: 1px solid var(--border); }
+.r-strip__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); padding-block: var(--space-5); }
+.r-strip__list li { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.r-strip__list strong { display: block; color: var(--ink); font-weight: 600; }
+@media (max-width: 767px) { .r-strip__list { grid-template-columns: 1fr; gap: var(--space-3); } }
+
+/* ---------------------------------------------------------------- grids and panels */
+.r-grid { display: grid; gap: var(--space-4); }
+.r-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.r-grid--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1023px) { .r-grid--3, .r-grid--4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 639px) { .r-grid--3, .r-grid--4 { grid-template-columns: 1fr; gap: var(--space-3); } }
+
+.r-panel {
+  display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5);
+  background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+.r-panel__title { font: var(--text-heading-3); color: var(--navy-700); }
+.r-panel--wide .checklist { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+@media (max-width: 767px) { .r-panel--wide .checklist { grid-template-columns: 1fr; } }
+.r-kit .r-panel { display: flex; gap: var(--space-3); align-items: flex-start; }
+.r-kit strong { display: block; color: var(--ink); }
+.r-kit span:last-child { color: var(--ink-muted); }
+
+.r-extras { display: grid; gap: var(--space-2); margin-top: var(--space-5); color: var(--ink-muted); }
+.r-help { margin-top: var(--space-4); font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.r-help a, .r-note a { color: var(--aqua-700); font-weight: 600; }
+
+/* Why clean it */
+.r-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+.r-chips li {
+  padding: 6px 14px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600;
+  background: var(--surface-card); color: var(--navy-700); box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* Siblings: the current page is marked, not linked */
+.r-sibling--here { box-shadow: inset 0 0 0 2px var(--aqua-500), var(--shadow-md); }
+.r-sibling--here:hover { transform: none; }
+.r-sibling__here { margin-top: auto; font: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--aqua-700); }
+.r-promise__link { position: relative; z-index: 1; }
+
+/* Not included */
+.r-xlist {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-6); padding: var(--space-5) var(--space-6);
+  background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+.r-xlist li { display: flex; gap: var(--space-3); align-items: flex-start; }
+.r-xlist small { display: block; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.r-xlist__x {
+  flex: none; width: 24px; height: 24px; border-radius: var(--radius-pill);
+  display: grid; place-items: center; background: var(--surface-tint); color: var(--danger);
+}
+@media (max-width: 767px) { .r-xlist { grid-template-columns: 1fr; padding: var(--space-5); } }
+
+/* Numbered steps in a row */
+.r-steps { grid-template-columns: repeat(4, 1fr); }
+.r-steps li { flex-direction: column; gap: var(--space-3); }
+@media (max-width: 1023px) { .r-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 639px) { .r-steps { grid-template-columns: 1fr; } .r-steps li { flex-direction: row; } }
+
+/* ---------------------------------------------------------------- prices */
+.r-method {
+  display: flex; gap: var(--space-3); align-items: flex-start; margin-bottom: var(--space-5);
+  padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg);
+  background: var(--aqua-100); color: var(--navy-700);
+}
+
+/* Home-size table: 5 columns on desktop, stacked on phones */
+.r-table {
+  display: grid; overflow: hidden;
+  background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+.r-table__head, .r-table__row {
+  display: grid; grid-template-columns: 1.6fr 1fr 0.9fr 0.8fr 1.2fr; gap: var(--space-4); align-items: center;
+  padding: var(--space-4) var(--space-6);
+}
+.r-table__head { font: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); background: var(--surface-tint); }
+.r-table__row + .r-table__row { border-top: 1px solid var(--border); }
+.r-table__row--hl { background: var(--aqua-100); }
+.r-table__size { font-weight: 600; color: var(--ink); }
+.r-table__team, .r-table__time { color: var(--ink-muted); }
+.r-table__price { font: 700 20px/28px var(--font-display); color: var(--navy-700); }
+.r-table__book { justify-self: end; }
+@media (max-width: 767px) {
+  .r-table__head { display: none; }
+  .r-table__row {
+    grid-template-columns: 1fr auto; grid-template-areas: "size price" "team team" "book book";
+    gap: var(--space-1) var(--space-3); padding: var(--space-4) var(--space-5);
+  }
+  .r-table__size { grid-area: size; }
+  .r-table__price { grid-area: price; text-align: right; }
+  .r-table__team { grid-area: team; font-size: 15px; }
+  .r-table__team:not([data-time=""])::after { content: " · " attr(data-time); }
+  .r-table__time { display: none; }
+  .r-table__book { grid-area: book; justify-self: stretch; margin-top: var(--space-2); }
+  .r-table__book .oj-btn { width: 100%; }
+}
+
+/* Item cards: mattress, sofa, carpet, curtain, housekeeping */
+.r-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); }
+.r-cards--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 767px) { .r-cards--3 { grid-template-columns: 1fr; } }
+.r-card {
+  position: relative; display: grid; gap: var(--space-1); align-content: start; padding: var(--space-5);
+  background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+.r-card--hl { box-shadow: inset 0 0 0 2px var(--aqua-500), var(--shadow-md); }
+.r-card__flag { justify-self: start; margin-bottom: var(--space-2); }
+.r-card__name { font: var(--text-heading-3); color: var(--navy-700); }
+.r-card__spec, .r-card__time { font-size: 15px; line-height: 22px; color: var(--ink-muted); min-height: 22px; }
+.r-card__price { font: 700 28px/36px var(--font-display); color: var(--navy-700); margin-block: var(--space-2); }
+.r-card__price--quote { font-size: 22px; color: var(--aqua-700); }
+.r-card__was { font: 500 18px/24px var(--font-sans); color: var(--ink-muted); margin-right: var(--space-1); }
+
+
+.r-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
+.r-boxes:empty { display: none; }
+.r-box { display: grid; gap: var(--space-3); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--border); }
+.r-box__title { font: var(--text-heading-3); }
+.r-box__list { display: grid; gap: var(--space-2); }
+.r-box__list li { display: flex; justify-content: space-between; gap: var(--space-4); }
+.r-box__list strong { color: var(--navy-700); white-space: nowrap; }
+.r-box__dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-4); margin: 0; }
+.r-box__dl dt { font-weight: 600; }
+.r-box__dl dd { margin: 0; color: var(--ink-muted); }
+.r-box__foot { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.r-note { display: flex; gap: var(--space-2); align-items: flex-start; margin-block: var(--space-4); font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.r-note svg { flex: none; margin-top: 3px; color: var(--aqua-700); }
+
+/* Housekeeping plan toggle */
+.r-toggle { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--surface-card); box-shadow: inset 0 0 0 1px var(--border); }
+.r-toggle__opt {
+  border: 0; cursor: pointer; padding: 10px var(--space-4); border-radius: var(--radius-pill);
+  font: 600 15px/20px var(--font-sans); background: transparent; color: var(--ink-muted);
+}
+.r-toggle__opt[aria-checked="true"] { background: var(--navy-700); color: var(--on-brand); }
+.r-toggle__note { margin-block: var(--space-4) var(--space-5); max-width: 70ch; color: var(--ink-muted); }
+@media (max-width: 639px) { .r-toggle { display: grid; border-radius: var(--radius-lg); } .r-toggle__opt { border-radius: var(--radius-md); } }
+
+/* ---------------------------------------------------------------- FAQ blocks */
+.r-policy { overflow-x: auto; }
+.r-policy table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+.r-policy th, .r-policy td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+.r-policy thead th { font-weight: 600; color: var(--ink); background: var(--surface-tint); }
+.r-policy tbody th { font-weight: 500; color: var(--ink); }
+.r-claims { display: grid; gap: var(--space-2); }
+.r-claims strong { color: var(--ink); }
+
+/* ---------------------------------------------------------------- final call to action */
+.r-final {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1fr auto; gap: var(--space-5); align-items: center;
+  padding: var(--space-7); border-radius: var(--radius-xl); background: var(--navy-700); color: var(--on-brand);
+}
+.r-final__text { position: relative; display: grid; gap: var(--space-2); }
+.r-final__text p { color: rgba(255, 255, 255, 0.82); max-width: 56ch; }
+.r-final .oj-btn { position: relative; }
+@media (max-width: 767px) { .r-final { grid-template-columns: 1fr; padding: var(--space-6) var(--space-5); border-radius: var(--radius-lg); } }
+
+/* ---------------------------------------------------------------- sticky bar (phones) */
+.r-sticky { display: none; }
+@media (max-width: 819px) {
+  .r-sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: var(--surface-card); box-shadow: 0 -4px 16px rgba(15, 33, 64, 0.12);
+  }
+  .r-sticky__text { display: grid; line-height: 20px; min-width: 0; }
+  .r-sticky__text strong { font: 700 17px/22px var(--font-display); color: var(--navy-700); }
+  .r-sticky__text small { font-size: 13px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wa-float--residential { display: none; }
+  body:has(.r-sticky) .footer { padding-bottom: 104px; }
+}
+
+/* ================================================================ phones (≤ 767px)
+   Prices sooner, less scrolling: a shorter hero, swipeable rows of cards, compact price rows
+   with the Book button beside the price, and long lists cut to their first items. */
+.r-hide-phone { display: inline; }
+@media (max-width: 767px) {
+  .r-hide-phone { display: none; }
+  .r-page .section { padding-block: var(--space-6); }
+  .r-page .section-head { margin-bottom: var(--space-4); }
+  .r-page .heading-1 { font-size: 24px; line-height: 30px; }
+
+  /* Hero: smaller heading, two buttons side by side, a short photo strip. */
+  .hero--res { padding-block: var(--space-3) var(--space-5); }
+  .hero--res .crumbs { margin-bottom: var(--space-3); font-size: 13px; }
+  .hero--res .hero__grid { gap: var(--space-4); }
+  .hero--res .hero__text { gap: var(--space-3); }
+  .hero--res .r-hero__h1 { font-size: 28px; line-height: 34px; }
+  .hero--res .r-hero__from { font-size: 14px; line-height: 20px; }
+  .hero--res .r-hero__from strong { font-size: 18px; }
+  .hero--res .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); width: 100%; }
+  .hero--res .btn-row .oj-btn { padding: 12px var(--space-3); font-size: 15px; }
+  .hero--res .hero__media img { height: 170px; border-radius: var(--radius-md); }
+  .hero--res .bubble { display: none; }
+
+  /* Swipeable rows: strip, siblings, rooms, promise, why-clean cards. */
+  .r-scroll {
+    display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%;
+    gap: var(--space-3); overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-4);
+    margin-inline: calc(-1 * var(--space-4)); padding: 4px var(--space-4) var(--space-3);
+    scrollbar-width: none;
+  }
+  .r-scroll::-webkit-scrollbar { display: none; }
+  .r-scroll > * { scroll-snap-align: start; }
+  .r-page .r-scroll .oj-card:hover { transform: none; }
+
+  .r-strip__list.r-scroll { grid-auto-columns: 78%; padding-block: var(--space-3); margin-inline: 0; }
+  .r-strip__list li { font-size: 14px; line-height: 20px; }
+  .r-strip .r-icon { width: 32px; height: 32px; }
+
+  .r-page .oj-card { padding: var(--space-4); gap: var(--space-2); }
+  .r-page .oj-card__title { font-size: 17px; line-height: 24px; }
+  .r-page .oj-card__text { font-size: 15px; line-height: 22px; }
+  .r-panel { padding: var(--space-4); }
+  .r-chips { margin-bottom: var(--space-4); }
+  .r-chips li { font-size: 13px; padding: 4px 12px; }
+
+  /* Deep-clean rows: size and price on top, team · time and a small Book button below. */
+  .r-table__row {
+    grid-template-areas: "size price" "team book";
+    gap: 2px var(--space-3); padding: var(--space-3) var(--space-4);
+  }
+  .r-table__price { font-size: 18px; line-height: 24px; }
+  .r-table__team { font-size: 14px; align-self: center; }
+  .r-table__book { justify-self: end; margin-top: 0; }
+  .r-table__book .oj-btn { width: auto; }
+
+  /* Item and plan cards: details on the left, price and Book on the right. */
+  .r-cards, .r-cards--3 { grid-template-columns: 1fr; gap: var(--space-2); }
+  .r-card {
+    grid-template-columns: 1fr auto;
+    column-gap: var(--space-3); row-gap: 0; padding: var(--space-3) var(--space-4); align-items: center;
+  }
+  .r-card__flag { grid-area: flag; margin-bottom: var(--space-1); }
+  .r-card__name { grid-area: name; font-size: 17px; line-height: 24px; }
+  .r-card__spec { grid-area: spec; font-size: 14px; line-height: 20px; min-height: 0; }
+  .r-card__time { grid-area: time; font-size: 14px; line-height: 20px; min-height: 0; }
+  .r-card__price { justify-self: end; margin: 0; font-size: 20px; line-height: 26px; }
+  .r-card__price--quote { font-size: 17px; }
+  .r-card__was { font-size: 14px; }
+
+  .r-card__time:empty { display: none; }
+
+  /* Housekeeping toggle: three segments in one row. */
+  .r-toggle { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; border-radius: var(--radius-lg); }
+  .r-toggle__opt { padding: 8px 6px; font-size: 13px; line-height: 17px; border-radius: var(--radius-md); }
+  .r-toggle__note { margin-block: var(--space-3); font-size: 14px; line-height: 20px; }
+
+  .r-method { padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); font-size: 14px; line-height: 20px; }
+  .r-method .r-icon { width: 32px; height: 32px; }
+  .r-boxes { margin-top: var(--space-4); gap: var(--space-3); }
+  .r-box { padding: var(--space-4); }
+
+  .r-xlist { padding: var(--space-4); gap: var(--space-3); }
+  .r-steps { gap: var(--space-4); }
+  .r-page .steps__num { width: 30px; height: 30px; font-size: 14px; }
+
+  /* Trust panel and final call to action: tighter. */
+  .r-page .about { padding: var(--space-5) var(--space-4); gap: var(--space-4); }
+  .r-page .about .heading-2 { font-size: 19px; line-height: 26px; }
+  .r-page .about__points { gap: var(--space-3); }
+  .r-final { padding: var(--space-5) var(--space-4); gap: var(--space-4); }
+  .r-final .oj-btn { width: 100%; }
+  .r-page .faq__q { font-size: 16px; line-height: 22px; }
+  .r-kit { grid-template-columns: 1fr 1fr; }
+  .r-kit .r-panel { flex-direction: column; gap: var(--space-2); font-size: 14px; line-height: 20px; }
+}
+
+/* ================================================================ change list, Dec 2026 */
+.r-grid--2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 639px) { .r-grid--2 { grid-template-columns: 1fr; } }
+
+/* Price cards: price, note and Book line up along the bottom of every card. */
+.r-card { display: flex; flex-direction: column; }
+.r-card__foot { margin-top: auto; display: grid; gap: var(--space-2); padding-top: var(--space-2); }
+.r-card__foot .r-card__price { margin-block: 0; }
+.r-card__min { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.r-card__foot .oj-btn { justify-self: stretch; }
+
+/* Steps: white cards in a row, the same style and height as the promise cards. */
+.r-steps { align-items: stretch; }
+.r-steps li {
+  padding: var(--space-5); background: var(--surface-card);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+
+/* "What we don't do": each column spaced on its own, so a two-line item doesn't stretch its neighbour. */
+.r-xlist { display: block; columns: 2; column-gap: var(--space-6); }
+.r-xlist li { break-inside: avoid; margin-bottom: var(--space-3); }
+.r-xlist li:last-child { margin-bottom: 0; }
+
+/* Included: a tinted note card with no ticks, and a full-width strip with its items side by side. */
+.r-panel--note { background: var(--surface-tint); box-shadow: inset 0 0 0 1px var(--border); color: var(--ink-muted); }
+.r-panel--strip { margin-top: var(--space-4); }
+.r-panel--strip .checklist { grid-template-columns: repeat(3, 1fr); column-gap: var(--space-6); }
+.r-accordion { display: none; }
+.r-accordion .faq__a .checklist { margin-top: 0; }
+
+@media (max-width: 767px) {
+  /* Cards: details on the left, price, note and Book on the right. */
+  .r-card { display: grid; grid-template-areas: "flag flag" "name foot" "spec foot" "time foot"; }
+  .r-card__foot { grid-area: foot; margin-top: 0; padding-top: 0; justify-items: end; align-self: center; gap: var(--space-1); }
+  .r-card__foot .oj-btn { justify-self: end; margin-top: 0; }
+  .r-card__min { font-size: 12px; line-height: 16px; text-align: right; }
+
+  /* Steps: a numbered list again, number on the left. */
+  .r-steps li { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+
+  .r-xlist { columns: 1; }
+  .r-panel--strip .checklist { grid-template-columns: 1fr; }
+
+  /* Deep cleans: rooms as rows that open on tap. */
+  .r-included--accordion { display: none; }
+  .r-accordion { display: grid; gap: var(--space-2); }
+}

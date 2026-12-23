@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./tokens.css";
 import "./globals.css";
 import { CampaignBars, CampaignHead } from "./campaign-ui";
-import { FloatingWhatsApp, Footer, Nav } from "./sections";
+import { Footer, Nav } from "./sections";
 
 // Styled with the Octo Jet design system ("Octo Jet" folder): tokens.css is copied from it
 // unchanged; globals.css carries its component classes (oj-btn, oj-badge, oj-card, oj-field)
@@ -10,12 +10,11 @@ import { FloatingWhatsApp, Footer, Nav } from "./sections";
 
 const title = "Octo Jet: commercial and home cleaning in Singapore";
 const description =
-  "Trained, insured cleaning crews for homes, restaurants, supermarkets, offices and event spaces anywhere in Singapore, usually booked within 24 to 48 hours.";
+  "Insured cleaning crews for homes, offices, shops, restaurants and warehouses anywhere in Singapore. Part-time cleaners, deep cleans, upholstery and commercial cleaning.";
 
 export const metadata: Metadata = {
   title,
   description,
-  icons: { icon: "/favicon.png" },
   openGraph: { type: "website", title, description },
   twitter: { card: "summary_large_image" },
   // canonical: add alternates.canonical once the client's domain is confirmed.
@@ -42,12 +41,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <CampaignHead />
       </head>
-      <body>
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla's cz-shortcut-listen) add
+          attributes to <body> before React loads. Only this element's own attributes are exempt. */}
+      <body suppressHydrationWarning>
         <CampaignBars />
         <Nav />
         <main id="main">{children}</main>
         <Footer />
-        <FloatingWhatsApp />
+        {/* FloatingWhatsApp is rendered by each page: residential pages pre-fill its message. */}
       </body>
     </html>
   );

@@ -18,7 +18,7 @@ export const contact = {
 
 // Icon names map to the line icons in sections.tsx.
 export type IconName =
-  | "home" | "sofa" | "sparkles" | "curtain" | "carpet"
+  | "home" | "sofa" | "sparkles" | "curtain" | "carpet" | "box" | "hammer" | "bed"
   | "utensils" | "cart" | "building" | "calendar";
 
 export type Photo = { src: string; srcSet: string; w: number; h: number; alt: string; pos?: string };
@@ -36,96 +36,49 @@ export const photos = {
   ceiling: { src: "/img/work-ceiling-737.webp", srcSet: "/img/work-ceiling-737.webp 737w", w: 737, h: 1600, alt: "A cleaner in a hard hat and harness on a scaffold tower, cleaning a high ceiling", pos: "50% 30%" },
 } satisfies Record<string, Photo>;
 
+export type ResidentialTemplate = "deep" | "upholstery" | "housekeeping";
+
 export type Service = {
   key: string;
   name: string;
   line: string;
   icon: IconName;
-  /** Service page: an opening paragraph, what the crew covers, and a photograph. */
-  intro: string;
-  includes: string[];
   photo: Photo;
+  /** Residential pages only: which page layout (app/residential) renders it. Their copy
+      lives in app/residential/config/<key>.ts, so they have no intro here. */
+  template?: ResidentialTemplate;
+  /** Commercial service page: its opening paragraph. */
+  intro?: string;
 };
 
-export type ServiceGroup = { key: "residential" | "commercial"; name: string; line: string; img: Photo; services: Service[] };
+export type ServiceGroup = { key: "residential" | "commercial"; name: string; line: string; services: Service[] };
 
 export const serviceGroups: ServiceGroup[] = [
   {
     key: "residential",
     name: "Residential",
     line: "Homes, condos and HDB flats, cleaned room by room.",
-    img: photos.residential,
     services: [
-      {
-        key: "housekeeping", name: "Housekeeping", icon: "home",
-        line: "A part-time maid for the general upkeep of your home.",
-        intro: "A trained cleaner who comes in on a schedule that suits you, weekly or a few times a month, and keeps your home in order between deep cleans.",
-        includes: ["Dusting and wiping of surfaces and furniture", "Sweeping, vacuuming and mopping of floors", "Kitchen and bathroom cleaning", "Tidying of bedrooms and living areas"],
-        photo: photos.cabinet,
-      },
-      {
-        key: "sofa-mattress", name: "Sofa & mattress cleaning", icon: "sofa",
-        line: "Fabric and upholstery cleaned of dust, stains and odour.",
-        intro: "Sofas and mattresses hold on to dust, sweat and spills. We clean them in your home, so the pieces you sit and sleep on are fresh again.",
-        includes: ["Fabric, leather and upholstered sofas", "Mattresses of every size", "Treatment of spots and stains", "Removal of dust and odour"],
-        photo: photos.condo,
-      },
-      {
-        key: "deep-cleaning", name: "Deep cleaning", icon: "sparkles",
-        line: "A top-to-bottom clean for move-ins, move-outs and spring cleans.",
-        intro: "A thorough clean of every room, out to the balcony: the corners, tops and insides a regular clean leaves alone. Good before you move in, after you move out, or once a year.",
-        includes: ["Every room, from ceiling fans to skirting", "Kitchen cabinets, appliances and tiles", "Bathrooms scrubbed and sanitised", "Windows, grilles and balcony glass"],
-        photo: photos.windows,
-      },
-      {
-        key: "curtain", name: "Curtain cleaning", icon: "curtain",
-        line: "Curtains taken down, cleaned and rehung.",
-        intro: "Curtains collect dust from every open window. We take them down, clean them and hang them back up, so you don't have to climb a ladder.",
-        includes: ["Taking down and rehanging", "Day curtains, night curtains and sheers", "Removal of dust and odour", "Homes and offices"],
-        photo: photos.residential,
-      },
-      {
-        key: "carpet", name: "Carpet cleaning", icon: "carpet",
-        line: "Rugs and carpets cleaned deep into the fibres.",
-        intro: "Vacuuming only lifts the surface. We clean rugs and carpets deep into the fibres, lifting the dirt, stains and smells that settle in over time.",
-        includes: ["Rugs and wall-to-wall carpet", "Treatment of spots and stains", "Removal of dust and odour", "Homes and offices"],
-        photo: photos.condo,
-      },
+      { key: "housekeeping", name: "Housekeeping", icon: "home", template: "housekeeping", line: "A part-time cleaner for 2, 3 or 4 hours.", photo: photos.cabinet },
+      { key: "spring-cleaning", name: "Spring cleaning", icon: "sparkles", template: "deep", line: "A team deep cleans your lived-in home in one visit.", photo: photos.windows },
+      { key: "move-in-out-cleaning", name: "Move in / out cleaning", icon: "box", template: "deep", line: "Every cabinet in an empty home, ready for move-in or handover.", photo: photos.condo },
+      { key: "post-renovation-cleaning", name: "Post renovation cleaning", icon: "hammer", template: "deep", line: "Fine renovation dust off every surface and track.", photo: photos.condo },
+      { key: "sofa-cleaning", name: "Sofa cleaning", icon: "sofa", template: "upholstery", line: "Deep foam extraction for sofas of every size.", photo: photos.condo },
+      { key: "mattress-cleaning", name: "Mattress cleaning", icon: "bed", template: "upholstery", line: "Deep foam extraction, from baby cot to super king.", photo: photos.cabinet },
+      { key: "carpet-cleaning", name: "Carpet cleaning", icon: "carpet", template: "upholstery", line: "Loose carpets and rugs, priced by size.", photo: photos.condo },
+      { key: "curtain-blind-cleaning", name: "Curtain and blind cleaning", icon: "curtain", template: "upholstery", line: "Steamed on the rail, $20 a piece.", photo: photos.residential },
     ],
   },
   {
     key: "commercial",
     name: "Commercial",
     line: "Daily, weekly or after hours, fitted around your opening times.",
-    img: photos.restaurant,
     services: [
       {
-        key: "restaurants", name: "Restaurants", icon: "utensils",
-        line: "Kitchens, dining areas and restrooms, kept to health standards.",
-        intro: "Cleaning crews for restaurant kitchens, dining rooms and restrooms, working after service so your outlet is ready for the next one.",
-        includes: ["Kitchen surfaces, hoods, burners and floors", "Dishwashing and back-of-house areas", "Dining areas, tables and seating", "Restrooms, cleaned and restocked"],
+        key: "commercial-cleaning", name: "Commercial cleaning", icon: "building",
+        line: "Offices, shops, restaurants, warehouses and events. Daily, weekly or one-off.",
+        intro: "For offices, shops, restaurants and warehouses. Daily, weekly or one-off.",
         photo: photos.kitchen,
-      },
-      {
-        key: "supermarket", name: "Supermarkets", icon: "cart",
-        line: "Aisles, shelves and floors, cleaned around your trading hours.",
-        intro: "Supermarkets and retail stores, cleaned before opening, after closing or in quiet hours, so customers find clean aisles and shelves.",
-        includes: ["Aisles and floors", "Shelves, chillers and displays", "Ceilings, vents and high areas", "Storerooms and staff areas"],
-        photo: photos.pharmacy,
-      },
-      {
-        key: "offices", name: "Offices", icon: "building",
-        line: "After hours or in the day. A standard clean takes 2 to 3 hours.",
-        intro: "Office cleaning after hours or during the day. A standard clean takes 2 to 3 hours, depending on the size of the space.",
-        includes: ["Workstations, desks and meeting rooms", "Pantries and restrooms", "Floors, carpets and glass", "Windows, including high glass"],
-        photo: photos.office,
-      },
-      {
-        key: "event-space", name: "Event spaces", icon: "calendar",
-        line: "Venues cleaned before the doors open and after the last guest.",
-        intro: "Halls, function rooms and event venues cleaned before the doors open and after the last guest leaves, sized to the event.",
-        includes: ["Set-up cleaning before the event", "Clean-up after the event", "Floors, seating and stages", "Restrooms and back-of-house"],
-        photo: photos.ceiling,
       },
     ],
   },
@@ -135,11 +88,24 @@ export const allServices = serviceGroups.flatMap((g) => g.services.map((s) => ({
 
 export const serviceHref = (key: string) => `/services/${key}`;
 
-// How a job goes, from the facts octojet.net states.
+/** Old service URLs and the page that replaced each one (static redirect stubs). */
+export const movedServices: Record<string, string> = {
+  "deep-cleaning": "spring-cleaning",
+  "sofa-mattress": "sofa-cleaning",
+  curtain: "curtain-blind-cleaning",
+  carpet: "carpet-cleaning",
+  offices: "commercial-cleaning",
+  supermarket: "commercial-cleaning",
+  restaurants: "commercial-cleaning",
+  "event-space": "commercial-cleaning",
+};
+
+// How a commercial job goes, from the facts octojet.net states. Residential pages use
+// their own booking steps (app/residential).
 export const steps = [
   { title: "Tell us about the space", line: "Send a WhatsApp message or fill in the form: the service, the space and how often." },
   { title: "Get a detailed quote", line: "Every space is different, so we quote each job after hearing about it." },
-  { title: "The crew arrives", line: "Most jobs start within 24 to 48 hours, at a time that suits you." },
+  { title: "We start cleaning", line: "On the days and times we agree with you." },
 ];
 
 export const work = [
@@ -157,9 +123,9 @@ export const clients = [
   { file: "bacha", name: "Bacha Coffee", w: 107 },
 ];
 
-// Trust points, from the facts the old FAQ stated.
+// Trust points.
 export const trust = [
-  { icon: "shield", title: "Trained & insured", line: "Every cleaner is background-checked and covered." },
-  { icon: "clock", title: "Starts in 24–48 hours", line: "Most jobs begin within two days of your enquiry." },
-  { icon: "pin", title: "Island-wide", line: "Homes and businesses anywhere in Singapore." },
-] as const;
+  { icon: "shield" as const, title: "Insured", line: "Every cleaner is background-checked and insured." },
+  { icon: "clock" as const, title: "Fitted around your hours", line: "After closing, or at a set time in the day." },
+  { icon: "pin" as const, title: "Island-wide", line: "Homes and businesses anywhere in Singapore." },
+];
