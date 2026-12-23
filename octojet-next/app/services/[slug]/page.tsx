@@ -3,14 +3,15 @@ import { notFound } from "next/navigation";
 import { allServices, movedServices, serviceHref } from "../../content";
 import { getSiteContent, residentialKeys, type ResidentialKey } from "../../data";
 import { ResidentialPage, residentialMeta } from "../../residential/sections";
-import { Clients, Faqs, FloatingWhatsApp, OtherServices, PriceList, Quote, ServiceDetails, ServiceHero } from "../../sections";
+import { CommercialPage } from "../../commercial";
 
 // One static page per service (output: "export" builds each at build time), plus a redirect
 // stub for each old service URL (static export can't use next.config redirects).
 export const dynamicParams = false;
 
 // Prices and FAQs come from Supabase (app/data.ts), which checks every page key at build time.
-// Residential pages (app/residential) book on WhatsApp; commercial pages keep the quote form.
+// Residential pages (app/residential) book on WhatsApp; the commercial page (app/commercial.tsx)
+// keeps the quote form.
 
 export function generateStaticParams() {
   return [...allServices.map((s) => ({ slug: s.key })), ...Object.keys(movedServices).map((slug) => ({ slug }))];
@@ -32,8 +33,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { title, description } = residentialMeta(s.key);
     return { title, description, openGraph: { type: "website", title, description } };
   }
-  const title = `${s.name}: ${s.group.name.toLowerCase()} cleaning in Singapore | Octo Jet`;
-  return { title, description: s.intro, openGraph: { type: "website", title, description: s.intro } };
+  const title = "Commercial Cleaning Singapore | Octo Jet";
+  const description = "Commercial cleaning in Singapore for offices, shops, restaurants and warehouses. Daily, weekly or one-off, after hours if you prefer. Book on WhatsApp.";
+  return { title, description, openGraph: { type: "website", title, description } };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -45,23 +47,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const content = await getSiteContent();
   if (isResidential(s.key)) return <ResidentialPage serviceKey={s.key} content={content} />;
 
-  const { prices, faqs } = content;
-  const pageFaqs = faqs[s.key];
-  const hasFaqs = !!pageFaqs?.length;
-  // Sections alternate plain and tinted grounds, starting tinted after the hero. The FAQ, when
-  // there is one, takes the ground after "More services", and the quote flips to follow it.
-  return (
-    <>
-      <ServiceHero service={s} group={s.group} />
-      <PriceList service={s} list={prices[s.key]} tint />
-      <ServiceDetails service={s} />
-      <Clients tint />
-      <OtherServices service={s} group={s.group} tint={false} />
-      <Faqs faqs={pageFaqs} service={s} tint />
-      <Quote service={{ group: s.group.name, name: s.name }} tint={!hasFaqs} />
-      <FloatingWhatsApp />
-    </>
-  );
+  return <CommercialPage service={s} group={s.group} faqs={content.faqs[s.key]} />;
 }
 
 /** An old service URL: send visitors on at once, and tell search engines where it went. */

@@ -177,7 +177,6 @@ textarea.oj-field__input{resize:vertical;min-height:96px}
 @media (max-width: 479px) {
   .nav__bar { height: 60px; gap: var(--space-3); }
   .logo img { height: 20px; }
-  .nav__cta { display: none; }
 }
 
 /* WhatsApp: number with logo (top bar, footer) */
@@ -379,7 +378,6 @@ textarea.oj-field__input{resize:vertical;min-height:96px}
   .display-l { font-size: 34px; line-height: 40px; }
 }
 
-.details { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
 .details__card {
   display: grid; gap: var(--space-4); padding: var(--space-6);
   background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
@@ -390,7 +388,6 @@ textarea.oj-field__input{resize:vertical;min-height:96px}
   flex: none; width: 24px; height: 24px; border-radius: var(--radius-pill);
   display: grid; place-items: center; background: var(--aqua-100); color: var(--aqua-700);
 }
-.details__steps { display: grid; gap: var(--space-5); padding-top: var(--space-6); }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
 .steps li { display: flex; gap: var(--space-4); align-items: flex-start; }
 .steps__num {
@@ -400,16 +397,8 @@ textarea.oj-field__input{resize:vertical;min-height:96px}
 }
 .steps h3 { font: var(--text-heading-3); }
 .steps p { color: var(--ink-muted); }
-.others-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
-.others-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 1023px) {
-  .details { grid-template-columns: 1fr; }
-  .details__steps { padding-top: 0; }
-  .others-grid, .others-grid:has(> :nth-child(3):last-child) { grid-template-columns: 1fr 1fr; }
-}
 @media (max-width: 639px) {
   .details__card { padding: var(--space-5); }
-  .others-grid, .others-grid:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; gap: var(--space-3); }
 }
 @media (min-width: 1024px) {
   .hero--service .hero__media img { height: 400px; }
@@ -420,29 +409,9 @@ textarea.oj-field__input{resize:vertical;min-height:96px}
 .clients-grid img[src$="gyukaku.png"] { height: 96px; }
 @media (max-width: 767px) { .clients-grid img[src$="gyukaku.png"] { height: 76px; } }
 
-/* ---------------------------------------------------------------- service pages: services & prices */
-.price-list {
-  display: grid; overflow: hidden;
-  background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
-}
-.price-item {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-5);
-  padding: var(--space-5) var(--space-6);
-}
-.price-item + .price-item { border-top: 1px solid var(--border); }
-.price-item__text { display: grid; gap: var(--space-1); }
-.price-item__name { font: var(--text-heading-3); }
-.price-item__desc { color: var(--ink-muted); max-width: 60ch; }
-.price-item__price {
-  flex: none; font: 700 20px/28px var(--font-display); color: var(--navy-700); text-align: right; white-space: nowrap;
-}
-.price-item__price--quote { font: 600 15px/20px var(--font-sans); color: var(--aqua-700); }
+/* ---------------------------------------------------------------- the small line under a list */
 .price-note { margin-top: var(--space-4); }
 .price-note a { color: var(--aqua-700); font-weight: 600; }
-@media (max-width: 639px) {
-  .price-item { flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-4) var(--space-5); }
-  .price-item__price { text-align: left; }
-}
 
 /* ---------------------------------------------------------------- FAQ */
 .faq-list {
@@ -557,3 +526,39 @@ html[data-campaign] .hero { background: linear-gradient(180deg, var(--c-soft) 0%
 
 /* Header: "Book Now" replaces the WhatsApp number. */
 .nav__book { flex: none; }
+/* Residential pages: "Book Now" jumps to the prices, so phones hide it (the bottom bar books). */
+@media (max-width: 819px) { .nav__book--res { display: none; } }
+
+/* Step headings and the dark "About / Why Octo Jet" points: a gap between heading and text. */
+.steps h3 { margin-bottom: var(--space-2); }
+.about__points h3 { margin-bottom: var(--space-2); }
+@media (max-width: 767px) {
+  .steps h3, .about__points h3 { margin-bottom: 6px; }
+}
+
+/* Small text links get a 44px tap area. */
+.oj-card__link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* The floating WhatsApp bubble shows after the top section (float-reveal.tsx). */
+.wa-float { opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s, transform 0.15s; }
+.wa-float.wa-float--shown { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
+
+/* Home services: commercial is one card now, beside its photo. */
+.svc-group--commercial { grid-template-columns: 2fr 1fr; }
+.svc-group--commercial .svc-intro { grid-column: auto; }
+@media (max-width: 1023px) { .svc-group--commercial { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 639px) { .svc-group--commercial { grid-template-columns: 1fr; } }
+
+/* Commercial page (app/commercial.tsx) */
+.c-places { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-4); }
+.c-tasks { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.c-steps { grid-template-columns: repeat(3, 1fr); }
+.c-steps li { padding: var(--space-5); background: var(--surface-card); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+@media (max-width: 1023px) { .c-places, .c-tasks { grid-template-columns: repeat(2, 1fr); } .c-steps { grid-template-columns: 1fr; } }
+@media (max-width: 639px) {
+  .c-places, .c-tasks { grid-template-columns: 1fr; gap: var(--space-3); }
+  .c-steps li { padding: 0; background: none; box-shadow: none; }
+}
+.c-hero__h1 em { display: block; font-style: normal; color: var(--aqua-700); }
+.hero--service .hero__text h1.c-hero__h1 { max-width: 20ch; }

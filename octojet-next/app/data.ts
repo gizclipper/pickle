@@ -4,7 +4,7 @@
    What comes from Supabase (edit it in Supabase → Table Editor):
      campaigns          festive seasons and promotions (bar, hero, promo card)
      site_settings      campaign_mode: "auto" (by date), "off", or a campaign key
-     site_price_items   the deals on each service page (site_service_pages)
+     site_service_pages the service pages; FAQs and the checks below hang off them
      site_faqs          questions and answers: page empty = home page, else that service page
    Untick `active` on a row to hide it without deleting it.
 
@@ -30,10 +30,6 @@
    - bar_text, promo_title and hero_image are optional: leave them empty to skip the bar,
      the promo card or the photo swap. hero_image is a photo name from content.ts.
    - accent must carry white text (4.5:1); the orange quote buttons keep the brand colour.
-
-   DEALS: price_cents is Singapore cents (9000 = S$90); empty shows "Quote on request".
-   is_from shows "From S$90"; unit "visit" shows "S$90 / visit". A page's `note` shows
-   under its list.
 
    FAQS: a blank line in an answer starts a new paragraph.
 
@@ -85,11 +81,6 @@ export type Campaign = {
   };
 };
 
-/** A deal on a service page. price is in dollars; undefined shows "Quote on request". */
-export type PriceItem = { name: string; description: string; price?: number; from?: boolean; unit?: string };
-
-export type ServicePrices = { items: PriceItem[]; note?: string };
-
 export const faqBlocks = ["cancellation_standard", "cancellation_housekeeping", "damage_claims", "spring_vs_regular"] as const;
 export type FaqBlock = (typeof faqBlocks)[number];
 
@@ -97,9 +88,9 @@ export type Faq = { question: string; answer: string; block?: FaqBlock };
 
 /* Residential prices: price is in dollars; undefined (a quote row) shows "Quote". */
 export type HomeSizeRow = { label: string; sqftMin?: number; sqftMax?: number; team?: number; hours?: number; price?: number; quote: boolean; highlight: boolean };
-export type MattressRow = { label: string; minutes?: number; price?: number; quote: boolean };
-export type SofaRow = { code?: string; label: string; seats?: string; lengthMinCm?: number; lengthMaxCm?: number; minutes?: number; price?: number; quote: boolean };
-export type CarpetRow = { label: string; maxDimensions?: string; minutes?: number; price?: number; quote: boolean };
+type MattressRow = { label: string; minutes?: number; price?: number; quote: boolean };
+type SofaRow = { code?: string; label: string; seats?: string; lengthMinCm?: number; lengthMaxCm?: number; minutes?: number; price?: number; quote: boolean };
+type CarpetRow = { label: string; maxDimensions?: string; minutes?: number; price?: number; quote: boolean };
 export type CurtainRow = { item: string; unit?: string; minutes?: number; price?: number; quote: boolean; description?: string };
 export type HousekeepingPlan = "regular" | "one_off" | "same_day";
 export type HousekeepingRow = { plan: HousekeepingPlan; hours: number; price: number; popular: boolean };
@@ -118,7 +109,7 @@ export type ResidentialPrices = {
 export type ResidentialKey = keyof ResidentialPrices;
 
 /** The residential service pages and the table each one's prices come from. */
-export const residentialTables: Record<ResidentialKey, string> = {
+const residentialTables: Record<ResidentialKey, string> = {
   housekeeping: "price_housekeeping",
   "spring-cleaning": "price_spring_cleaning",
   "move-in-out-cleaning": "price_move_in_out_cleaning",
@@ -133,7 +124,6 @@ export const residentialKeys = Object.keys(residentialTables) as ResidentialKey[
 export type SiteContent = {
   campaignMode: string;
   campaigns: Campaign[];
-  prices: Record<string, ServicePrices>;
   /** FAQs by service key; "" holds the home page's. */
   faqs: Record<string, Faq[]>;
   /** Residential price rows, by service key, in sort_order. */
@@ -151,10 +141,7 @@ type CampaignRow = {
   promo_title: string | null; promo_text: string | null; promo_code: string | null; promo_ends_on: string | null;
   promo_terms: string | null; promo_button_label: string | null; promo_button_href: string | null;
 };
-type PageRow = {
-  key: string; note: string | null;
-  site_price_items: { name: string; description: string; price_cents: number | null; is_from: boolean; unit: string | null; active: boolean; sort_order: number }[];
-};
+type PageRow = { key: string };
 type FaqRow = { question: string; answer: string; block: string | null; sort_order: number; site_service_pages: { key: string } | null };
 /** Columns every residential price table shares; the rest vary by table. */
 type PriceRow = { price_cents: number | null; is_quote: boolean } & Record<string, unknown>;
@@ -193,7 +180,7 @@ async function load(): Promise<SiteContent> {
   const [settings, campaignRows, pageRows, faqRows, addonRows, ...priceRows] = await Promise.all([
     db.from("site_settings").select("campaign_mode").maybeSingle(),
     db.from("campaigns").select("*").eq("active", true).order("priority").order("starts_on"),
-    db.from("site_service_pages").select("key, note, site_price_items(name, description, price_cents, is_from, unit, active, sort_order)"),
+    db.from("site_service_pages").select("key"),
     db.from("site_faqs").select("question, answer, block, sort_order, site_service_pages(key)").eq("active", true).order("sort_order"),
     db.from("price_addons").select("service_key, name, price_cents, unit").eq("active", true).order("sort_order"),
     ...residentialKeys.map((k) => priceTable(residentialTables[k])),
@@ -219,22 +206,8 @@ async function load(): Promise<SiteContent> {
     }
   }
 
-  const prices: Record<string, ServicePrices> = {};
   for (const p of pageRows.data as PageRow[]) {
     if (!known.has(p.key)) fail(`site_service_pages "${p.key}" is not a service. Use one of: ${[...known].join(", ")}.`);
-    prices[p.key] = {
-      note: p.note ?? undefined,
-      items: p.site_price_items
-        .filter((i) => i.active)
-        .sort((a, b) => a.sort_order - b.sort_order)
-        .map((i) => ({
-          name: i.name,
-          description: i.description,
-          price: i.price_cents === null ? undefined : i.price_cents / 100,
-          from: i.is_from,
-          unit: i.unit ?? undefined,
-        })),
-    };
   }
 
   const faqs: Record<string, Faq[]> = {};
@@ -289,7 +262,7 @@ async function load(): Promise<SiteContent> {
     (addons[a.service_key as ResidentialKey] ??= []).push({ name: a.name, price: a.price_cents / 100, unit: a.unit ?? undefined });
   }
 
-  return { campaignMode, campaigns, prices, faqs, residential, addons };
+  return { campaignMode, campaigns, faqs, residential, addons };
 }
 
 function opt<T>(v: unknown): T | undefined {

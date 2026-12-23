@@ -51,7 +51,7 @@ const config: ResidentialConfig = {
     },
   ],
   arrival: upholsteryArrival,
-  promise: ["pricing", "machines", "cancellation", "damage"],
+  promise: ["pricing", "machines", "cancellation", "insured"],
   stickyLine: "per mattress, at your home",
   waGeneric: upholsteryGeneric("mattress cleaning", "1 queen, 1 single"),
   final: { title: "Book your mattress clean", text: "Tell us the sizes, your postal code and date on WhatsApp. We confirm a slot." },

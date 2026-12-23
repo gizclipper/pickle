@@ -4,3 +4,7 @@
 /services/sofa-mattress   /services/sofa-cleaning            301
 /services/curtain         /services/curtain-blind-cleaning   301
 /services/carpet          /services/carpet-cleaning          301
+/services/offices         /services/commercial-cleaning      301
+/services/supermarket     /services/commercial-cleaning      301
+/services/restaurants     /services/commercial-cleaning      301
+/services/event-space     /services/commercial-cleaning      301

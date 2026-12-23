@@ -10,7 +10,7 @@ const config: ResidentialConfig = {
   strip: [
     { icon: "tag", title: "Transparent prices", text: "No platform, weekend or festive fees." },
     { icon: "repeat", title: "Your own cleaner, reserved", text: "Same pro, same slot, weekly or fortnightly." },
-    { icon: "calendar", title: "Free rescheduling", text: "Move your visit for free up to 48h ahead." },
+    { icon: "calendar", title: "Weekends, same price", text: "No weekend or public holiday surcharge." },
   ],
   pricing: {
     component: "HourlyPlans",
@@ -24,18 +24,17 @@ const config: ResidentialConfig = {
       title: "What your cleaner can do",
       rooms: [
         { title: "All rooms", items: ["Vacuum and mop floors", "Dust and wipe surfaces", "Windows, inside only"] },
-        { title: "Tidying", items: ["Bedrooms and living areas"] },
+        { title: "Bedroom and living areas", items: ["Tidying", "Change bedsheets", "Make the bed"] },
         { title: "Bathroom", items: ["Toilet bowl and sink", "Shower area and glass", "Floor and mirrors"] },
         { title: "Kitchen", items: ["Wash the dishes", "Stove top and counters", "Appliance exteriors"] },
-        { title: "Bedroom", items: ["Change bedsheets", "Make the bed"] },
         { title: "Ironing and more", items: ["Ironing and folding", "Laundry into and out of the machine", "Balcony sweep"] },
+        { title: "Short on time?", note: true, items: ["Not everything may fit in a shorter booking. Tell your cleaner what matters most and they'll start there."] },
       ],
-      note: "Not everything may fit in a shorter booking. Tell your cleaner what matters most and they'll start there.",
     },
     {
       kind: "notIncluded",
       items: [
-        { text: "Work above 3m", note: "needs a safety harness under Singapore's Work at Heights rules" },
+        { text: "Work above 3m" },
         { text: "Exterior windows" },
         { text: "Cooking" },
         { text: "Childcare or elderly care" },
@@ -57,9 +56,9 @@ const config: ResidentialConfig = {
       ],
     },
   ],
-  arrival: { title: "Day before", text: "Your cleaner's name and arrival time on WhatsApp." },
-  promise: ["pricing", "reschedule", "damage"],
-  stickyLine: "",
+  arrival: { title: "Day before", text: "We send your cleaner's name and arrival time." },
+  promise: ["pricing", "cancellationHousekeeping", "insured"],
+  stickyLine: "No platform or weekend fees",
   waGeneric: [
     "Hi Octo Jet, I'd like to book a part-time cleaner.",
     "Hours (2, 3 or 4):",

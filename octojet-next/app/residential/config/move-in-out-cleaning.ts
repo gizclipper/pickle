@@ -34,7 +34,7 @@ const config: ResidentialConfig = {
     },
   ],
   arrival: deepArrival,
-  promise: ["pricing", "supplies", "cancellation", "damage"],
+  promise: ["pricing", "supplies", "cancellation", "insured"],
   stickyLine: "One team, one visit",
   waGeneric: deepGeneric("a move in / out clean", true),
   final: { title: "Book your move in / out clean", text: "Tell us your home size, postal code and date on WhatsApp. We confirm a slot and the team." },

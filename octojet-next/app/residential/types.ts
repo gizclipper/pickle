@@ -10,12 +10,21 @@ export type IconItem = Item & { icon: IconKey };
 /** Which pricing component renders the prices section. */
 export type PricingComponent = "HomeSizeTable" | "ItemSizeCards" | "PerPiece" | "HourlyPlans";
 
-export type PromiseKey = "pricing" | "supplies" | "machines" | "cancellation" | "damage" | "reschedule";
+export type PromiseKey = "pricing" | "supplies" | "machines" | "cancellation" | "cancellationHousekeeping" | "insured";
 
 /** The page's sections between the prices and the booking steps, in order. */
 export type Section =
   | { kind: "siblings"; eyebrow: string; title: string; lead?: string; items: { key: ResidentialKey; icon: IconKey; text: string }[] }
-  | { kind: "included"; eyebrow: string; title: string; lead?: string; rooms: { title: string; items: string[] }[]; extras?: string[]; note?: string }
+  | {
+      kind: "included"; eyebrow: string; title: string; lead?: string;
+      /** strip: a full-width row under the others, its items side by side. note: a tinted card with no ticks. */
+      rooms: { title: string; items: string[]; strip?: boolean; note?: boolean }[];
+      extras?: string[];
+      /** Phones: rows that open on tap, the first one open (instead of stacked cards). */
+      accordion?: boolean;
+      /** Hidden until the owners approve it (owner-approvals.ts). */
+      hidden?: boolean;
+    }
   | { kind: "notIncluded"; items: { text: string; note?: string }[]; link?: { label: string; href: string } }
   | { kind: "prep"; lead?: string; items: string[] }
   | { kind: "prepKit"; lead: string; items: Item[] }

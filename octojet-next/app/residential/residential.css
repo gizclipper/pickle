@@ -126,7 +126,7 @@
 .r-card__price { font: 700 28px/36px var(--font-display); color: var(--navy-700); margin-block: var(--space-2); }
 .r-card__price--quote { font-size: 22px; color: var(--aqua-700); }
 .r-card__was { font: 500 18px/24px var(--font-sans); color: var(--ink-muted); margin-right: var(--space-1); }
-.r-card .oj-btn { justify-self: stretch; }
+
 
 .r-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
 .r-boxes:empty { display: none; }
@@ -247,17 +247,17 @@
   /* Item and plan cards: details on the left, price and Book on the right. */
   .r-cards, .r-cards--3 { grid-template-columns: 1fr; gap: var(--space-2); }
   .r-card {
-    grid-template-columns: 1fr auto; grid-template-areas: "flag flag" "name price" "spec book" "time book";
+    grid-template-columns: 1fr auto;
     column-gap: var(--space-3); row-gap: 0; padding: var(--space-3) var(--space-4); align-items: center;
   }
   .r-card__flag { grid-area: flag; margin-bottom: var(--space-1); }
   .r-card__name { grid-area: name; font-size: 17px; line-height: 24px; }
   .r-card__spec { grid-area: spec; font-size: 14px; line-height: 20px; min-height: 0; }
   .r-card__time { grid-area: time; font-size: 14px; line-height: 20px; min-height: 0; }
-  .r-card__price { grid-area: price; justify-self: end; margin: 0; font-size: 20px; line-height: 26px; }
+  .r-card__price { justify-self: end; margin: 0; font-size: 20px; line-height: 26px; }
   .r-card__price--quote { font-size: 17px; }
   .r-card__was { font-size: 14px; }
-  .r-card .oj-btn { grid-area: book; justify-self: end; align-self: start; margin-top: var(--space-1); }
+
   .r-card__time:empty { display: none; }
 
   /* Housekeeping toggle: three segments in one row. */
@@ -285,53 +285,50 @@
   .r-kit .r-panel { flex-direction: column; gap: var(--space-2); font-size: 14px; line-height: 20px; }
 }
 
-/* ---------------------------------------------------------------- housekeeping: selectable packages */
-.r-card--pick { cursor: pointer; transition: box-shadow 0.15s, transform 0.15s; }
-.r-card--pick:hover { box-shadow: inset 0 0 0 2px var(--border-strong), var(--shadow-md); }
-.r-card--selected, .r-card--selected:hover { box-shadow: inset 0 0 0 2px var(--navy-700), var(--shadow-lg); }
-.r-card--pick:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
-.r-card--pick .r-card__name { cursor: pointer; }
-.r-card__check {
-  position: absolute; top: var(--space-4); right: var(--space-4);
-  width: 24px; height: 24px; border-radius: var(--radius-pill);
-  display: grid; place-items: center;
-  border: 2px solid var(--border-strong); color: transparent; background: var(--surface-card);
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-.r-card--selected .r-card__check { background: var(--navy-700); border-color: var(--navy-700); color: var(--on-brand); }
-.r-pick-hint { display: none; }
+/* ================================================================ change list, Dec 2026 */
+.r-grid--2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 639px) { .r-grid--2 { grid-template-columns: 1fr; } }
 
-/* The sticky bar's text flashes when the selection changes. */
-@keyframes r-flash { from { background: var(--aqua-100); } to { background: transparent; } }
-.r-sticky__text--live { border-radius: var(--radius-sm); padding: 2px 6px; margin-left: -6px; animation: r-flash 0.6s ease-out; }
-@media (prefers-reduced-motion: reduce) { .r-sticky__text--live { animation: none; } .r-card--pick { transition: none; } }
+/* Price cards: price, note and Book line up along the bottom of every card. */
+.r-card { display: flex; flex-direction: column; }
+.r-card__foot { margin-top: auto; display: grid; gap: var(--space-2); padding-top: var(--space-2); }
+.r-card__foot .r-card__price { margin-block: 0; }
+.r-card__min { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.r-card__foot .oj-btn { justify-self: stretch; }
 
-@media (max-width: 767px) {
-  .r-pick-hint { display: block; margin: calc(-1 * var(--space-1)) 0 var(--space-3); font-size: 13px; line-height: 18px; color: var(--aqua-700); font-weight: 600; }
-  /* Room for the tick on the left; price and Book stay on the right. */
-  .r-card--pick { padding-left: calc(var(--space-4) + 36px); }
-  .r-card--pick .r-card__check { top: 50%; left: var(--space-4); right: auto; transform: translateY(-50%); }
-  .r-card--pick:active { transform: scale(0.99); }
+/* Steps: white cards in a row, the same style and height as the promise cards. */
+.r-steps { align-items: stretch; }
+.r-steps li {
+  padding: var(--space-5); background: var(--surface-card);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
 }
 
-/* ---------------------------------------------------------------- selectable rows and cards (pick.tsx) */
-/* The selected row's Book button turns primary. */
-.r-card--selected .oj-btn--outline { background: var(--action); color: var(--on-action); border-color: var(--action); }
-.r-card--selected .oj-btn--outline:hover { background: var(--action-hover); border-color: var(--action-hover); }
+/* "What we don't do": each column spaced on its own, so a two-line item doesn't stretch its neighbour. */
+.r-xlist { display: block; columns: 2; column-gap: var(--space-6); }
+.r-xlist li { break-inside: avoid; margin-bottom: var(--space-3); }
+.r-xlist li:last-child { margin-bottom: 0; }
 
-/* Deep-clean table: the tick sits at the start of each row. */
-.r-table__head { padding-left: calc(var(--space-6) + 32px); }
-.r-table__row.r-card--pick { position: relative; padding-left: calc(var(--space-6) + 32px); }
-.r-table__row .r-card__check { top: 50%; left: var(--space-5); right: auto; transform: translateY(-50%); }
-.r-table__row.r-card--pick:hover { box-shadow: inset 0 0 0 2px var(--border-strong); }
-.r-table__row.r-card--selected, .r-table__row.r-card--selected:hover { box-shadow: inset 0 0 0 2px var(--navy-700); }
+/* Included: a tinted note card with no ticks, and a full-width strip with its items side by side. */
+.r-panel--note { background: var(--surface-tint); box-shadow: inset 0 0 0 1px var(--border); color: var(--ink-muted); }
+.r-panel--strip { margin-top: var(--space-4); }
+.r-panel--strip .checklist { grid-template-columns: repeat(3, 1fr); column-gap: var(--space-6); }
+.r-accordion { display: none; }
+.r-accordion .faq__a .checklist { margin-top: 0; }
+
 @media (max-width: 767px) {
-  .r-table__row.r-card--pick { padding-left: calc(var(--space-4) + 36px); }
-  .r-table__row .r-card__check { left: var(--space-4); }
-}
-/* The selection ring follows the table's rounded corners on the first and last rows. */
-.r-table__row:last-child { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
-@media (max-width: 767px) {
-  /* The header row is hidden on phones, so the first price row meets the top corners. */
-  .r-table__head + .r-table__row { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
+  /* Cards: details on the left, price, note and Book on the right. */
+  .r-card { display: grid; grid-template-areas: "flag flag" "name foot" "spec foot" "time foot"; }
+  .r-card__foot { grid-area: foot; margin-top: 0; padding-top: 0; justify-items: end; align-self: center; gap: var(--space-1); }
+  .r-card__foot .oj-btn { justify-self: end; margin-top: 0; }
+  .r-card__min { font-size: 12px; line-height: 16px; text-align: right; }
+
+  /* Steps: a numbered list again, number on the left. */
+  .r-steps li { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+
+  .r-xlist { columns: 1; }
+  .r-panel--strip .checklist { grid-template-columns: 1fr; }
+
+  /* Deep cleans: rooms as rows that open on tap. */
+  .r-included--accordion { display: none; }
+  .r-accordion { display: grid; gap: var(--space-2); }
 }

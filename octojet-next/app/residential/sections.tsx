@@ -5,23 +5,21 @@
 import type { ReactNode } from "react";
 import { allServices, serviceHref, type Service } from "../content";
 import type { Faq, FaqBlock, ResidentialKey, SiteContent } from "../data";
-import { Faqs, FloatingWhatsApp, Icon, Img, moreItem, SectionHead, ShowMore, TrustList, WhatsAppLogo } from "../sections";
+import { approved } from "../owner-approvals";
+import { Faqs, FloatingWhatsApp, Icon, Img, moreItem, phoneLimitFor, SectionHead, ShowMore, TrustList, WhatsAppLogo } from "../sections";
 import { Badge, Button } from "../ui";
 import { configs } from "./config";
 import { money } from "./format";
-import { blockText, cancellationHousekeeping, cancellationStandard, damageClaims, promises, springVsRegular, type PolicyTable } from "./policies";
+import { blockText, cancellationHousekeeping, cancellationStandard, damageClaims, minimum, promises, springVsRegular, type PolicyTable } from "./policies";
 import { HomeSizeTable } from "./pricing/home-size-table";
-import { HourlyPlans, HousekeepingSticky } from "./pricing/hourly-plans";
+import { HourlyPlans } from "./pricing/hourly-plans";
 import { ItemSizeCards } from "./pricing/item-size-cards";
-import { cardOptions, curtainCards, homeSizeOptions, type PickOption, type SizeCard } from "./pricing/options";
-import { PickSticky } from "./pricing/pick";
+import type { SizeCard } from "./pricing/options";
 import { PerPiece } from "./pricing/per-piece";
 import type { Item, ResidentialConfig, Section } from "./types";
 import { waLink } from "./whatsapp";
 import { OpenFaqOnHash } from "./open-faq";
 import "./residential.css";
-
-const DEEP: ResidentialKey[] = ["spring-cleaning", "move-in-out-cleaning", "post-renovation-cleaning"];
 
 /** On phones, long lists show this many items, then a "Show more" button. */
 const PHONE = { list: 5, faqs: 6 };
@@ -44,15 +42,14 @@ function sizeCards(key: ResidentialKey, content: SiteContent): SizeCard[] {
     case "mattress-cleaning":
       return r["mattress-cleaning"].map((m) => ({ ...m, quoteLine: "Mattress size:" }));
     case "sofa-cleaning":
+      // Priced by seats (Dec 2026): the label says it all; the quote row adds its note.
       return r["sofa-cleaning"].map((s) => ({
-        label: s.code ? `${s.code} · ${s.label}` : s.label,
-        spec: s.quote
-          ? "L-shapes, armchairs and longer sofas"
-          : [s.seats, s.lengthMinCm !== undefined && s.lengthMaxCm !== undefined ? `${s.lengthMinCm}–${s.lengthMaxCm} cm long` : undefined].filter(Boolean).join(" · "),
+        label: s.label,
+        spec: s.seats,
         minutes: s.minutes,
         price: s.price,
         quote: s.quote,
-        quoteLine: "Sofa length (cm) and shape:",
+        quoteLine: "Sofa (seats and shape):",
       }));
     case "carpet-cleaning":
       return r["carpet-cleaning"].map((c) => ({
@@ -68,14 +65,8 @@ function sizeCards(key: ResidentialKey, content: SiteContent): SizeCard[] {
   }
 }
 
-/** The rows a visitor can select on this page, for the sticky bar (housekeeping has its own). */
-function pickOptions(key: ResidentialKey, content: SiteContent, service: string): PickOption[] {
-  const addons = content.addons[key];
-  if (DEEP.includes(key)) return homeSizeOptions(content.residential[key as "spring-cleaning"], service, key === "move-in-out-cleaning", addons);
-  if (key === "curtain-blind-cleaning") return cardOptions(curtainCards(content.residential[key]), service);
-  if (key === "housekeeping") return [];
-  return cardOptions(sizeCards(key, content), service, addons);
-}
+/** Upholstery pages show the $80 minimum beside the "From" price and in the bottom bar. */
+const hasMinimum = (key: ResidentialKey) => minimum.appliesTo.includes(key);
 
 /* ---------------------------------------------------------------- hero */
 function Hero({ config, service, from, wa }: { config: ResidentialConfig; service: Service; from: string; wa: string }) {
@@ -95,7 +86,9 @@ function Hero({ config, service, from, wa }: { config: ResidentialConfig; servic
             <h1 id="hero-h" className="display-l r-hero__h1">
               {config.hero.headline} <em>{config.hero.emphasis}</em>
             </h1>
-            <p className="r-hero__from"><strong>{from}</strong> · {config.hero.fromLabel}</p>
+            <p className="r-hero__from">
+              <strong>{from}</strong> · {hasMinimum(config.key) ? `${minimum.short} · ` : ""}{config.hero.fromLabel}
+            </p>
             <div className="btn-row">
               <Button href="#prices">See prices<Icon name="arrow" size={18} /></Button>
               <Button variant="outline" href={wa} external icon={<WhatsAppLogo />}><span className="r-hide-phone">Book on </span>WhatsApp</Button>
@@ -139,12 +132,7 @@ function Prices({ config, service, content, tint }: { config: ResidentialConfig;
       break;
     case "ItemSizeCards":
       body = (
-        <ItemSizeCards
-          cards={sizeCards(key, content)}
-          addons={addons}
-          service={service.name.toLowerCase()}
-          sizeGuide={key === "sofa-cleaning" ? "Measure the length. A standard 3-seater is about 190 cm." : undefined}
-        />
+        <ItemSizeCards cards={sizeCards(key, content)} addons={addons} service={service.name.toLowerCase()} />
       );
       break;
     case "PerPiece":
@@ -213,7 +201,7 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
       return (
         <Ground tint={tint} label={id}>
           <SectionHead id={id} eyebrow="How we clean" title="What happens on the day" lead="We bring the machines and cleaning products." />
-          <NumberedSteps items={section.items} />
+          <StepCards items={section.items} />
         </Ground>
       );
     case "siblings":
@@ -240,30 +228,64 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
           </div>
         </Ground>
       );
-    case "included":
+    case "included": {
+      if (section.hidden) return null;
+      const rooms = section.rooms.filter((r) => !r.strip);
+      const strips = section.rooms.filter((r) => r.strip);
+      const cols = rooms.length === 3 ? "r-grid--3" : rooms.length > 4 ? "r-grid--3" : "r-grid--4";
       return (
         <Ground tint={tint} label={id}>
           <SectionHead id={id} eyebrow={section.eyebrow} title={section.title} lead={section.lead} />
-          <div className={`r-grid ${section.rooms.length > 4 ? "r-grid--3" : "r-grid--4"} r-scroll`}>
-            {section.rooms.map((r) => (
-              <div key={r.title} className="r-panel">
+          <div className={section.accordion ? "r-included r-included--accordion" : "r-included"}>
+            <div className={`r-grid ${cols}`}>
+              {rooms.map((r) =>
+                r.note ? (
+                  <div key={r.title} className="r-panel r-panel--note">
+                    <h3 className="r-panel__title">{r.title}</h3>
+                    {r.items.map((t) => <p key={t}>{t}</p>)}
+                  </div>
+                ) : (
+                  <div key={r.title} className="r-panel">
+                    <h3 className="r-panel__title">{r.title}</h3>
+                    <Checklist items={r.items} />
+                  </div>
+                ),
+              )}
+            </div>
+            {strips.map((r) => (
+              <div key={r.title} className="r-panel r-panel--strip">
                 <h3 className="r-panel__title">{r.title}</h3>
                 <Checklist items={r.items} />
               </div>
             ))}
           </div>
+          {/* Phones: the same rooms as rows that open on tap, the first one open. */}
+          {section.accordion && (
+            <div className="r-accordion">
+              {section.rooms.map((r, i) => (
+                <details key={r.title} className="faq" open={i === 0}>
+                  <summary className="faq__q">
+                    <span>{r.title}</span>
+                    <span className="faq__icon" aria-hidden="true" />
+                  </summary>
+                  <div className="faq__a"><Checklist items={r.items} /></div>
+                </details>
+              ))}
+            </div>
+          )}
           {section.extras && <ul className="r-extras">{section.extras.map((e) => <li key={e}>{e}</li>)}</ul>}
-          {section.note && <p className="r-help">{section.note}</p>}
         </Ground>
       );
-    case "notIncluded":
+    }
+    case "notIncluded": {
+      const limit = phoneLimitFor(section.items.length, PHONE.list);
       return (
         <Ground tint={tint} label={id}>
           <SectionHead id={id} eyebrow="Not included" title="What we don't do" lead="So nobody is surprised on the day." />
-          <ShowMore id={`more-${n}`} hidden={section.items.length - PHONE.list} label={`Show all ${section.items.length}`}>
+          <ShowMore id={`more-${n}`} hidden={limit === undefined ? 0 : section.items.length - limit} label={`Show all ${section.items.length}`}>
             <ul className="r-xlist">
               {section.items.map((i, k) => (
-                <li key={i.text} className={moreItem(k, PHONE.list)}>
+                <li key={i.text} className={moreItem(k, limit)}>
                   <span className="r-xlist__x"><Icon name="x" size={14} /></span>
                   <span>{i.text}{i.note && <small>{i.note}</small>}</span>
                 </li>
@@ -273,18 +295,21 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
           {section.link && <p className="r-help"><a href={section.link.href}>{section.link.label} →</a></p>}
         </Ground>
       );
-    case "prep":
+    }
+    case "prep": {
+      const limit = phoneLimitFor(section.items.length, PHONE.list);
       return (
-        <Ground tint={tint} label={id}>
+        <Ground id="before" tint={tint} label={id}>
           <SectionHead id={id} eyebrow="Before we come" title="What to have ready" lead={section.lead} />
-          <ShowMore id={`more-${n}`} hidden={section.items.length - PHONE.list} label={`Show all ${section.items.length}`}>
-            <div className="r-panel r-panel--wide"><Checklist items={section.items} limit={PHONE.list} /></div>
+          <ShowMore id={`more-${n}`} hidden={limit === undefined ? 0 : section.items.length - limit} label={`Show all ${section.items.length}`}>
+            <div className="r-panel r-panel--wide"><Checklist items={section.items} limit={limit} /></div>
           </ShowMore>
         </Ground>
       );
+    }
     case "prepKit":
       return (
-        <Ground tint={tint} label={id}>
+        <Ground id="before" tint={tint} label={id}>
           <SectionHead id={id} eyebrow="Before we come" title="Your cleaner uses your tools" lead={section.lead} />
           <ul className="r-grid r-grid--3 r-kit">
             {section.items.map((k) => (
@@ -299,7 +324,8 @@ function ConfigSection({ section, current, tint, n }: { section: Section; curren
   }
 }
 
-function NumberedSteps({ items }: { items: Item[] }) {
+/** Steps as white cards in a row on desktop; a numbered list on phones (residential.css). */
+function StepCards({ items }: { items: Item[] }) {
   return (
     <ol className="steps r-steps">
       {items.map((s, i) => (
@@ -317,28 +343,29 @@ function NumberedSteps({ items }: { items: Item[] }) {
 
 /* ---------------------------------------------------------------- booking steps, promise, trust (5.4, 5.6, D11) */
 function BookingSteps({ config, tint }: { config: ResidentialConfig; tint: boolean }) {
-  const deep = DEEP.includes(config.key);
-  const what = config.key === "housekeeping" ? "your hours and price are" : deep ? "your home size and price are" : "your item and price are";
+  const upholstery = hasMinimum(config.key);
   const items: Item[] = [
-    { title: "WhatsApp us", text: `Tap Book: ${what} already typed in. Add ${deep || config.key === "housekeeping" ? "" : "how many, "}your postal code and date.` },
-    { title: "Pay to confirm", text: "We confirm your date and slot. Your booking is confirmed once PayNow payment is in." },
+    { title: "WhatsApp us", text: `Tap Book, then add ${upholstery ? "how many, " : ""}your postal code and date.` },
+    { title: "Pay to confirm", text: "We confirm your slot, then you pay by PayNow." },
     config.arrival,
-    { title: "Walk-through at the end", text: `We go over the result with you before we leave.${deep ? " Anything missed is touched up then." : ""}` },
+    { title: "Final check", text: "We go over the result with you before we leave." },
   ];
   return (
     <Ground tint={tint} label="how-h">
       <SectionHead id="how-h" eyebrow="How it works" title="How booking works" />
-      <NumberedSteps items={items} />
+      <StepCards items={items} />
     </Ground>
   );
 }
 
 function Promises({ config, tint }: { config: ResidentialConfig; tint: boolean }) {
+  // "Insured" waits for the owners to confirm the cover (owner-approvals.ts).
+  const cards = config.promise.filter((k) => k !== "insured" || approved.insured);
   return (
     <Ground tint={tint} label="promise-h">
       <SectionHead id="promise-h" eyebrow="Our promise" title="What you can count on" />
-      <div className={`r-grid ${config.promise.length === 3 ? "r-grid--3" : "r-grid--4"} r-scroll`}>
-        {config.promise.map((k) => {
+      <div className={`r-grid r-grid--${cards.length} r-promise`}>
+        {cards.map((k) => {
           const p = promises[k];
           return (
             <article key={k} className="oj-card">
@@ -362,7 +389,7 @@ function Trust({ tint }: { tint: boolean }) {
           <span className="bubble bubble--aqua" style={{ width: 140, height: 140, left: -56, bottom: -64 }} aria-hidden="true" />
           <div className="about__text">
             <p className="label eyebrow eyebrow--light">Why Octo Jet</p>
-            <h2 id="trust-h" className="heading-2">Trained, insured cleaners, booked within days, anywhere in Singapore.</h2>
+            <h2 id="trust-h" className="heading-2">{approved.insured ? "Insured cleaning teams, anywhere in Singapore." : "Cleaning teams you can book anywhere in Singapore."}</h2>
           </div>
           <TrustList />
         </div>
@@ -421,7 +448,7 @@ function FaqJsonLd({ faqs }: { faqs: Faq[] }) {
 }
 
 /* ---------------------------------------------------------------- final call to action and sticky bar */
-// id="quote": the header's "Get a free quote" and "Contact" links land here on residential pages.
+// id="quote": the header's "Contact" link land here on residential pages.
 function Final({ config, wa, tint }: { config: ResidentialConfig; wa: string; tint: boolean }) {
   return (
     <section className={`section ${tint ? "section--tint" : ""}`} id="quote" aria-labelledby="final-h">
@@ -439,14 +466,15 @@ function Final({ config, wa, tint }: { config: ResidentialConfig; wa: string; ti
   );
 }
 
-function StickyBar({ config, content, from, wa, service }: { config: ResidentialConfig; content: SiteContent; from: string; wa: string; service: string }) {
+/** Phones: the page's starting price and the general booking message (blanks for size or hours). */
+function StickyBar({ config, from, wa }: { config: ResidentialConfig; from: string; wa: string }) {
   return (
     <div className="r-sticky" role="region" aria-label="Book">
-      {config.key === "housekeeping" ? (
-        <HousekeepingSticky rows={content.residential.housekeeping} />
-      ) : (
-        <PickSticky options={pickOptions(config.key, content, service)} from={from} line={config.stickyLine} href={wa} />
-      )}
+      <span className="r-sticky__text">
+        <strong>{from}</strong>
+        <small>{hasMinimum(config.key) ? minimum.short : config.stickyLine}</small>
+      </span>
+      <Button href={wa} external size="sm">Book on WhatsApp</Button>
     </div>
   );
 }
@@ -475,7 +503,7 @@ export function ResidentialPage({ serviceKey, content }: { serviceKey: Residenti
       <Hero config={config} service={service} from={from} wa={wa} />
       <Strip items={config.strip} />
       {blocks.map((b, i) => b(i % 2 === 0))}
-      <StickyBar config={config} content={content} from={from} wa={wa} service={service.name.toLowerCase()} />
+      <StickyBar config={config} from={from} wa={wa} />
       <FloatingWhatsApp href={wa} className="wa-float--residential" />
       <OpenFaqOnHash />
       {faqs.length > 0 && <FaqJsonLd faqs={faqs} />}

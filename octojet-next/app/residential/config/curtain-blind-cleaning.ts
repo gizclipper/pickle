@@ -59,7 +59,7 @@ const config: ResidentialConfig = {
     },
   ],
   arrival: upholsteryArrival,
-  promise: ["pricing", "machines", "cancellation", "damage"],
+  promise: ["pricing", "machines", "cancellation", "insured"],
   stickyLine: "a piece, steamed on the rail",
   waGeneric: upholsteryGeneric("curtain and blind cleaning", "6 curtain pieces, 2 blinds"),
   final: { title: "Book your curtain and blind clean", text: "Tell us how many pieces, your postal code and date on WhatsApp, or send a photo of your windows and we'll count them." },

@@ -1,5 +1,5 @@
-// Small boxes shown with the price tables: add-ons, appliances, the $79 minimum, how curtain
-// pieces are counted, and the sofa size guide.
+// Small boxes shown with the price tables: add-ons, appliances, the $80 minimum and how curtain
+// pieces are counted.
 
 import type { Addon } from "../../data";
 import { Icon } from "../../sections";
@@ -42,8 +42,8 @@ export function MinimumNote() {
     <p className="r-note">
       <Icon name="tag" size={16} />
       <span>
-        {minimum.note} No minimum when added to a <a href="/services/spring-cleaning">spring</a>,{" "}
-        <a href="/services/move-in-out-cleaning">move in / out</a> or <a href="/services/post-renovation-cleaning">post renovation</a> clean.
+        <strong>{money(minimum.dollars)} minimum per visit.</strong> Smaller orders are charged at {money(minimum.dollars)}, so add another item to make the most of it.
+        {" "}No minimum when added to a <a href="/services/spring-cleaning">deep clean</a>.
       </span>
     </p>
   );
@@ -60,14 +60,5 @@ export function PieceCountBox() {
       </ul>
       <p className="r-box__foot">Curtains and blinds are counted the same way. Not sure? Send us a photo of your windows on WhatsApp.</p>
     </div>
-  );
-}
-
-export function SizeGuide({ text }: { text: string }) {
-  return (
-    <p className="r-note">
-      <Icon name="check" size={16} />
-      <span>{text}</span>
-    </p>
   );
 }

@@ -67,7 +67,7 @@ const MOTIFS: Record<Motif, ReactNode> = {
   tag: (<><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r="1" /></>),
 };
 
-export function MotifIcon({ motif, size = 18 }: { motif: Motif; size?: number }) {
+function MotifIcon({ motif, size = 18 }: { motif: Motif; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {MOTIFS[motif]}
@@ -161,7 +161,7 @@ export async function CampaignPromos() {
                   </div>
                   <div className="promo__actions">
                     {p.code && <CopyCode code={p.code} />}
-                    {p.button && <a className="oj-btn promo__btn" href={p.button.href}>{p.button.label}</a>}
+                    {p.button && <a className="oj-btn promo__btn" href={p.button.href} {...(p.button.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{p.button.label}</a>}
                   </div>
                 </div>
               </div>

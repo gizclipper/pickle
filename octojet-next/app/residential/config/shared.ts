@@ -1,11 +1,12 @@
 // Copy shared by several residential configs. Each page still has its own config file.
 
+import { approved } from "../../owner-approvals";
 import type { IconItem, Item, Section } from "../types";
 
 /* ---------------------------------------------------------------- deep cleans: spring, move in / out, post renovation */
 export const deepStrip = (): IconItem[] => [
   { icon: "wrench", title: "We bring everything", text: "Vacuums, ladder, tools and chemicals. You just let us in." },
-  { icon: "tag", title: "One price by home size", text: "GST included. No platform, weekend or CNY surcharge." },
+  { icon: "tag", title: "One price by home size", text: approved.noCnySurcharge ? "GST included. No platform, weekend or CNY surcharge." : "GST included. No platform or weekend surcharge." },
   { icon: "clock", title: "Done in one visit", text: "A team of 3 to 6, finished within 6 hours." },
 ];
 
@@ -22,6 +23,8 @@ export const deepSiblings: Section = {
 
 export const deepIncluded = (extra: string): Section => ({
   kind: "included",
+  accordion: true,
+  hidden: !approved.deepRoomList,
   eyebrow: "What's included",
   title: "What we clean, room by room",
   lead: "The same top-to-bottom clean for lived-in, empty and just-renovated homes.",
@@ -64,6 +67,7 @@ export const deepIncluded = (extra: string): Section => ({
     },
     {
       title: "Balcony",
+      strip: true,
       items: ["Sweep, scrub and mop", "Railings, glass panels inside and grilles", "Sliding door tracks and lights"],
     },
   ],
@@ -73,7 +77,7 @@ export const deepIncluded = (extra: string): Section => ({
 export const deepNotIncluded = (extra: { text: string; note?: string }[]): Section => ({
   kind: "notIncluded",
   items: [
-    { text: "Work above 3m", note: "needs a safety harness under Singapore's Work at Heights rules" },
+    { text: "Work above 3m" },
     { text: "Wet wiping of painted walls and ceilings", note: "tiled walls are cleaned" },
     { text: "Paint, cement, glue or silicone stains" },
     { text: "Old, hard or rust stains, damaged grout", note: "they may lighten, but we can't promise they'll go" },
@@ -87,7 +91,7 @@ export const deepNotIncluded = (extra: { text: string; note?: string }[]): Secti
   ],
 });
 
-export const deepArrival: Item = { title: "Team arrives", text: "A team of 3 to 6, by home size, with all the equipment and chemicals." };
+export const deepArrival: Item = { title: "Team arrives", text: "3 to 6 cleaners, with all the equipment and chemicals." };
 
 export const deepGeneric = (service: string, move = false) => [
   `Hi Octo Jet, I'd like to book ${service}.`,
@@ -114,12 +118,12 @@ export const upholsterySiblings: Section = {
   kind: "siblings",
   eyebrow: "Book them together",
   title: "Our upholstery cleaning",
-  lead: "One visit can do it all, and every item counts towards the $79 minimum.",
+  lead: "One visit can do it all, and every item counts towards the $80 minimum.",
   items: [
     { key: "mattress-cleaning", icon: "bed", text: "Baby cot, single, queen and king." },
-    { key: "sofa-cleaning", icon: "sofa", text: "Priced by length, from loveseats to extra-large." },
+    { key: "sofa-cleaning", icon: "sofa", text: "Priced by seats, from a chair to a 5-seater." },
     { key: "curtain-blind-cleaning", icon: "curtain", text: "Steamed on the rail, $20 a piece." },
-    { key: "carpet-cleaning", icon: "carpet", text: "Loose rugs by size, wall-to-wall by quote." },
+    { key: "carpet-cleaning", icon: "carpet", text: "Loose carpets and rugs, priced by size." },
   ],
 };
 
@@ -139,11 +143,12 @@ export const upholsteryNotIncludedTail = [
 
 export const upholsteryPrepTail = ["Book the lift, or get management's approval at a condo", "Tell us where we can park"];
 
-export const upholsteryArrival: Item = { title: "We come to you", text: "With the machines and cleaning products. You only need a power socket." };
+export const upholsteryArrival: Item = { title: "We come to you", text: "We bring the machines. You only need a power socket." };
 
 export const upholsteryGeneric = (service: string, example: string) => [
   `Hi Octo Jet, I'd like to book ${service}.`,
   `Items and sizes (e.g. ${example}):`,
   "Postal code:",
   "Preferred date:",
+  "($80 minimum per visit, unless added to a deep clean)",
 ];

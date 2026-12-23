@@ -1,3 +1,5 @@
+import { approved } from "./owner-approvals";
+
 // Every fact on the page, from octojet.net (December 2026) and the client's service list
 // (December 2026). No prices, reviews or figures beyond the ones the client states.
 
@@ -45,11 +47,10 @@ export type Service = {
   icon: IconName;
   photo: Photo;
   /** Residential pages only: which page layout (app/residential) renders it. Their copy
-      lives in app/residential/config/<key>.ts, so they have no intro or includes here. */
+      lives in app/residential/config/<key>.ts, so they have no intro here. */
   template?: ResidentialTemplate;
-  /** Commercial service page: an opening paragraph and what the crew covers. */
+  /** Commercial service page: its opening paragraph. */
   intro?: string;
-  includes?: string[];
 };
 
 export type ServiceGroup = { key: "residential" | "commercial"; name: string; line: string; img: Photo; services: Service[] };
@@ -67,7 +68,7 @@ export const serviceGroups: ServiceGroup[] = [
       { key: "post-renovation-cleaning", name: "Post renovation cleaning", icon: "hammer", template: "deep", line: "Fine renovation dust off every surface and track.", photo: photos.condo },
       { key: "sofa-cleaning", name: "Sofa cleaning", icon: "sofa", template: "upholstery", line: "Deep foam extraction for sofas of every size.", photo: photos.condo },
       { key: "mattress-cleaning", name: "Mattress cleaning", icon: "bed", template: "upholstery", line: "Deep foam extraction, from baby cot to super king.", photo: photos.cabinet },
-      { key: "carpet-cleaning", name: "Carpet cleaning", icon: "carpet", template: "upholstery", line: "Loose rugs by size, wall-to-wall by quote.", photo: photos.condo },
+      { key: "carpet-cleaning", name: "Carpet cleaning", icon: "carpet", template: "upholstery", line: "Loose carpets and rugs, priced by size.", photo: photos.condo },
       { key: "curtain-blind-cleaning", name: "Curtain and blind cleaning", icon: "curtain", template: "upholstery", line: "Steamed on the rail, $20 a piece.", photo: photos.residential },
     ],
   },
@@ -78,32 +79,10 @@ export const serviceGroups: ServiceGroup[] = [
     img: photos.restaurant,
     services: [
       {
-        key: "restaurants", name: "Restaurants", icon: "utensils",
-        line: "Kitchens, dining areas and restrooms, kept to health standards.",
-        intro: "Cleaning crews for restaurant kitchens, dining rooms and restrooms, working after service so your outlet is ready for the next one.",
-        includes: ["Kitchen surfaces, hoods, burners and floors", "Dishwashing and back-of-house areas", "Dining areas, tables and seating", "Restrooms, cleaned and restocked"],
+        key: "commercial-cleaning", name: "Commercial cleaning", icon: "building",
+        line: "Offices, shops, restaurants, warehouses and events. Daily, weekly or one-off.",
+        intro: "For offices, shops, restaurants and warehouses. Daily, weekly or one-off.",
         photo: photos.kitchen,
-      },
-      {
-        key: "supermarket", name: "Supermarkets", icon: "cart",
-        line: "Aisles, shelves and floors, cleaned around your trading hours.",
-        intro: "Supermarkets and retail stores, cleaned before opening, after closing or in quiet hours, so customers find clean aisles and shelves.",
-        includes: ["Aisles and floors", "Shelves, chillers and displays", "Ceilings, vents and high areas", "Storerooms and staff areas"],
-        photo: photos.pharmacy,
-      },
-      {
-        key: "offices", name: "Offices", icon: "building",
-        line: "After hours or in the day. A standard clean takes 2 to 3 hours.",
-        intro: "Office cleaning after hours or during the day. A standard clean takes 2 to 3 hours, depending on the size of the space.",
-        includes: ["Workstations, desks and meeting rooms", "Pantries and restrooms", "Floors, carpets and glass", "Windows, including high glass"],
-        photo: photos.office,
-      },
-      {
-        key: "event-space", name: "Event spaces", icon: "calendar",
-        line: "Venues cleaned before the doors open and after the last guest.",
-        intro: "Halls, function rooms and event venues cleaned before the doors open and after the last guest leaves, sized to the event.",
-        includes: ["Set-up cleaning before the event", "Clean-up after the event", "Floors, seating and stages", "Restrooms and back-of-house"],
-        photo: photos.ceiling,
       },
     ],
   },
@@ -119,6 +98,10 @@ export const movedServices: Record<string, string> = {
   "sofa-mattress": "sofa-cleaning",
   curtain: "curtain-blind-cleaning",
   carpet: "carpet-cleaning",
+  offices: "commercial-cleaning",
+  supermarket: "commercial-cleaning",
+  restaurants: "commercial-cleaning",
+  "event-space": "commercial-cleaning",
 };
 
 // How a commercial job goes, from the facts octojet.net states. Residential pages use
@@ -126,7 +109,7 @@ export const movedServices: Record<string, string> = {
 export const steps = [
   { title: "Tell us about the space", line: "Send a WhatsApp message or fill in the form: the service, the space and how often." },
   { title: "Get a detailed quote", line: "Every space is different, so we quote each job after hearing about it." },
-  { title: "The crew arrives", line: "Most jobs start within 24 to 48 hours, at a time that suits you." },
+  { title: "We start cleaning", line: "On the days and times we agree with you." },
 ];
 
 export const work = [
@@ -144,8 +127,11 @@ export const clients = [
   { file: "bacha", name: "Bacha Coffee", w: 107 },
 ];
 
-// Trust points, from the facts the old FAQ stated.
+// Trust points. "Insured" and "background-checked" wait for the owners (owner-approvals.ts).
 export const trust = [
-  { icon: "shield", title: "Trained & insured", line: "Every cleaner is background-checked and covered." },
-  { icon: "pin", title: "Island-wide", line: "Homes and businesses anywhere in Singapore." },
-] as const;
+  ...(approved.insured
+    ? [{ icon: "shield" as const, title: "Insured", line: approved.backgroundChecked ? "Every cleaner is background-checked and insured." : "Our cleaners are insured while they work." }]
+    : []),
+  { icon: "clock" as const, title: "Fitted around your hours", line: "After closing, or at a set time in the day." },
+  { icon: "pin" as const, title: "Island-wide", line: "Homes and businesses anywhere in Singapore." },
+];

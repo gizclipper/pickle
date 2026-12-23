@@ -1,12 +1,19 @@
 import type { ReactNode } from "react";
-import { clients, contact, serviceGroups, serviceHref, steps, trust, work, type IconName, type Photo, type Service, type ServiceGroup } from "./content";
+import { clients, contact, serviceGroups, serviceHref, trust, work, type IconName, type Photo, type Service } from "./content";
 import { CampaignHeroCopy, CampaignHeroImages } from "./campaign-ui";
-import type { Faq, FaqBlock, PriceItem, ServicePrices } from "./data";
+import type { Faq, FaqBlock } from "./data";
 import HeaderBook from "./header-book";
 import MobileMenu from "./mobile-menu";
+import FloatReveal from "./float-reveal";
+import { approved } from "./owner-approvals";
 import { Badge, Button, ServiceCard, TextField } from "./ui";
+import { bookNowLink } from "./residential/whatsapp";
 
-export const PRIMARY = "Get a free quote";
+// The main call to action everywhere: "Book Now" with the WhatsApp logo, opening a pre-filled chat.
+export function BookNow({ label = "Book Now", href = bookNowLink }: { label?: string; href?: string }) {
+  const external = !href.startsWith("#") && !href.startsWith("/");
+  return <Button href={href} external={external} icon={<WhatsAppLogo size={18} />}>{label}</Button>;
+}
 
 // Page links point at the home page ("/#…") so they work from the service pages too. Every page
 // ends with the quote form, so "#quote" stays on the page.
@@ -152,7 +159,6 @@ export function Nav() {
         </nav>
         <div className="nav__actions">
           <HeaderBook />
-          <Button variant="secondary" size="sm" href="#quote" className="nav__cta">{PRIMARY}</Button>
           <MobileMenu
             groups={serviceGroups.map((g) => ({ name: g.name, links: g.services.map((s) => ({ label: s.name, href: serviceHref(s.key) })) }))}
             links={NAV_LINKS}
@@ -164,14 +170,18 @@ export function Nav() {
 }
 
 /* ---------------------------------------------------------------- home: hero */
+// One button: "Book Now", opening WhatsApp.
 function HeroButtons({ button }: { button?: { label: string; href: string } }) {
   return (
     <div className="btn-row">
-      <Button href={button?.href ?? "#quote"}>{button?.label ?? PRIMARY}<Icon name="arrow" size={18} /></Button>
-      <Button variant="outline" href={contact.whatsapp} external icon={<WhatsAppLogo />}>WhatsApp us</Button>
+      {/* A campaign's own button is used only if it opens WhatsApp, so the logo stays true. */}
+      {button?.href.includes("wa.me") ? <BookNow label={button.label} href={button.href} /> : <BookNow />}
     </div>
   );
 }
+
+/** Before CNY (5 Feb 2027) the home hero also says to book deep cleans early. Checked at build time. */
+const BEFORE_CNY = Date.now() < Date.parse("2027-02-05T00:00:00+08:00");
 
 export function Hero() {
   return (
@@ -181,12 +191,13 @@ export function Hero() {
         <div className="cb-default">
           <div className="hero__text">
             <div className="badge-row">
-              <Badge icon={<Icon name="shield" size={14} />}>Trained &amp; insured</Badge>
+              {approved.insured && <Badge icon={<Icon name="shield" size={14} />}>Insured</Badge>}
               <Badge tone="neutral">Island-wide</Badge>
             </div>
             <h1 id="hero-h" className="display-xl">Spotless homes and businesses, without the hassle.</h1>
             <p className="body-l muted">
-              Cleaning crews for homes, restaurants, supermarkets, offices and event spaces across Singapore. Most jobs start within 24 to 48 hours.
+              Cleaning crews for homes and businesses across Singapore. Need a part-time cleaner? Ask about today or tomorrow.
+              {BEFORE_CNY && " For deep cleans before Chinese New Year, book 1 to 2 weeks ahead."}
             </p>
             <HeroButtons />
           </div>
@@ -241,6 +252,7 @@ export function Services() {
 
 /* ---------------------------------------------------------------- the outlets we clean for, featured */
 export function Clients({ tint = false }: { tint?: boolean }) {
+  if (!approved.clientLogos) return null;
   return (
     <section className={`section ${tint ? "section--tint" : ""}`} id="clients" aria-labelledby="clients-h">
       <div className="container">
@@ -315,109 +327,6 @@ export function Work() {
   );
 }
 
-/* ---------------------------------------------------------------- service page: hero */
-export function ServiceHero({ service, group }: { service: Service; group: ServiceGroup }) {
-  return (
-    <section className="hero hero--service" aria-labelledby="hero-h">
-      <div className="container">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href={`/#${group.key}`}>{group.name}</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{service.name}</span>
-        </nav>
-        <div className="hero__grid">
-          <div className="hero__text">
-            <Badge icon={<Icon name={service.icon} size={14} />}>{group.name}</Badge>
-            <h1 id="hero-h" className="display-l">{service.name}</h1>
-            <p className="body-l muted">{service.intro ?? service.line}</p>
-            <div className="btn-row">
-              <Button href="#quote">{PRIMARY}<Icon name="arrow" size={18} /></Button>
-              <Button variant="outline" href={contact.whatsapp} external icon={<WhatsAppLogo />}>WhatsApp us</Button>
-            </div>
-          </div>
-          <div className="hero__media">
-            <span className="bubble" style={{ width: 120, height: 120, left: -36, bottom: -28 }} aria-hidden="true" />
-            <span className="bubble bubble--aqua" style={{ width: 28, height: 28, left: 72, bottom: 92 }} aria-hidden="true" />
-            <Img photo={service.photo} sizes="(max-width: 1023px) 100vw, 560px" eager />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------------- service page: what's included + how it works */
-export function ServiceDetails({ service, tint = false }: { service: Service; tint?: boolean }) {
-  return (
-    <section className={`section ${tint ? "section--tint" : ""}`} aria-labelledby="details-h">
-      <div className="container details">
-        <div className="details__card">
-          <h2 id="details-h" className="heading-2">What&rsquo;s included</h2>
-          <ul className="checklist">
-            {(service.includes ?? []).map((item) => (
-              <li key={item}>
-                <span className="checklist__tick"><Icon name="check" size={16} /></span>
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="small muted">Need something not listed? Tell us in the form or on WhatsApp.</p>
-        </div>
-        <div className="details__steps">
-          <h2 className="heading-2">How it works</h2>
-          <ol className="steps">
-            {steps.map((s, i) => (
-              <li key={s.title}>
-                <span className="steps__num">{i + 1}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.line}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------------- service page: services & prices (Supabase `site_price_items`) */
-/** "S$90", "From S$90 / visit", or "Quote on request". */
-function formatPrice(item: PriceItem): string {
-  if (item.price === undefined) return "Quote on request";
-  const amount = `S$${item.price.toLocaleString("en-SG", { minimumFractionDigits: item.price % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
-  return `${item.from ? "From " : ""}${amount}${item.unit ? ` / ${item.unit}` : ""}`;
-}
-
-export function PriceList({ service, list, tint = false }: { service: Service; list?: ServicePrices; tint?: boolean }) {
-  if (!list || list.items.length === 0) return null;
-  return (
-    <section className={`section ${tint ? "section--tint" : ""}`} id="prices" aria-labelledby="prices-h">
-      <div className="container">
-        <SectionHead id="prices-h" eyebrow={service.name} title="Services & prices" />
-        <ul className="price-list">
-          {list.items.map((item) => (
-            <li key={item.name} className="price-item">
-              <div className="price-item__text">
-                <h3 className="price-item__name">{item.name}</h3>
-                <p className="price-item__desc">{item.description}</p>
-              </div>
-              <p className={`price-item__price ${item.price === undefined ? "price-item__price--quote" : ""}`}>{formatPrice(item)}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="price-note small muted">
-          {list.note ? `${list.note} ` : ""}
-          <a href="#quote">Ask for a quote</a> or <a href={contact.whatsapp} target="_blank" rel="noopener">WhatsApp us</a> for your space.
-        </p>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------------------------------------------------------- "Show more" on phones */
 // Long lists show their first items on phones, with a button for the rest. No JavaScript: a
 // visually hidden checkbox sits just before the list; items past the limit carry `more__item`,
@@ -435,6 +344,10 @@ export function ShowMore({ id, hidden, label, children }: { id: string; hidden: 
 
 /** className for item i of a list that shows `limit` items on phones. */
 export const moreItem = (i: number, limit?: number) => (limit !== undefined && i >= limit ? "more__item" : "");
+
+/** The phone limit for a list of `count` items, or undefined to show them all: a list isn't
+    cut when only 1 or 2 items would be left behind the button. */
+export const phoneLimitFor = (count: number, limit?: number) => (limit !== undefined && count - limit > 2 ? limit : undefined);
 
 /* ---------------------------------------------------------------- FAQ (Supabase `site_faqs`): home page and service pages */
 // Each question is a <details>: it opens and closes without JavaScript, by mouse, touch or keyboard.
@@ -459,10 +372,10 @@ export function Faqs({
     <section className={`section ${tint ? "section--tint" : ""}`} id="faq" aria-labelledby="faq-h">
       <div className="container">
         <SectionHead id="faq-h" eyebrow={service ? service.name : "FAQ"} title="Frequently asked questions" />
-        <ShowMore id="faq-more" hidden={phoneLimit ? faqs.length - phoneLimit : 0} label={`Show all ${faqs.length} questions`}>
+        <ShowMore id="faq-more" hidden={faqs.length - (phoneLimitFor(faqs.length, phoneLimit) ?? faqs.length)} label={`Show all ${faqs.length} questions`}>
         <div className="faq-list">
           {faqs.map((f, i) => (
-            <details key={f.question} className={`faq ${moreItem(i, phoneLimit)}`} id={f.block ? BLOCK_IDS[f.block] : undefined} open={openFirst && i === 0}>
+            <details key={f.question} className={`faq ${moreItem(i, phoneLimitFor(faqs.length, phoneLimit))}`} id={f.block ? BLOCK_IDS[f.block] : undefined} open={openFirst && i === 0}>
               <summary className="faq__q">
                 <span>{f.question}</span>
                 <span className="faq__icon" aria-hidden="true" />
@@ -487,30 +400,13 @@ export function Faqs({
   );
 }
 
-/* ---------------------------------------------------------------- service page: the other services in the group */
-export function OtherServices({ service, group, tint = false }: { service: Service; group: ServiceGroup; tint?: boolean }) {
-  const others = group.services.filter((s) => s.key !== service.key);
-  return (
-    <section className={`section ${tint ? "section--tint" : ""}`} aria-labelledby="others-h">
-      <div className="container">
-        <SectionHead id="others-h" eyebrow={group.name} title={`More ${group.name.toLowerCase()} services`} />
-        <div className="others-grid">
-          {others.map((s) => (
-            <ServiceCard key={s.key} title={s.name} description={s.line} icon={<Icon name={s.icon} />} href={serviceHref(s.key)} linkLabel="View service" bubbles={false} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------------------------------------------------------- quote: contact details beside the form */
 export function Quote({ service, tint = false }: { service?: { group: string; name: string }; tint?: boolean }) {
   return (
     <section className={`section ${tint ? "section--tint" : ""}`} id="quote" aria-labelledby="quote-h">
       <div className="container quote">
         <div className="quote__info">
-          <p className="label eyebrow">Free quote</p>
+          <p className="label eyebrow">Get in touch</p>
           <h2 id="quote-h" className="heading-1">{service ? `Get a quote for ${service.name.toLowerCase()}` : "Tell us about your space"}</h2>
           <p className="lead">Share the service, the space and how often. We reply with a detailed quote.</p>
           <ul className="contact-list">
@@ -554,7 +450,7 @@ export function Quote({ service, tint = false }: { service?: { group: string; na
             </select>
           </div>
           <TextField label="The space and how often" id="f-space" name="message" multiline placeholder="e.g. 3-room HDB, deep clean once" />
-          <Button type="submit">{PRIMARY}</Button>
+          <Button type="submit">Send</Button>
         </form>
       </div>
     </section>
@@ -569,7 +465,7 @@ export function Footer() {
         <div className="footer__grid">
           <div className="footer__brand">
             <Logo footer />
-            <p>Cleaning for homes, restaurants, supermarkets, offices and event spaces across Singapore.</p>
+            <p>Cleaning for homes and businesses across Singapore.</p>
             <WhatsAppNumber className="wa-number--footer" />
           </div>
           {serviceGroups.map((g) => (
@@ -611,9 +507,13 @@ export function Footer() {
 /* ---------------------------------------------------------------- floating WhatsApp button */
 export function FloatingWhatsApp({ href = contact.whatsapp, className }: { href?: string; className?: string }) {
   return (
-    <a className={`wa-float ${className ?? ""}`} href={href} target="_blank" rel="noopener" aria-label={`Chat with Octo Jet on WhatsApp, ${contact.phoneDisplay}`}>
-      <WhatsAppLogo size={56} />
-      <span className="wa-float__label">WhatsApp us</span>
-    </a>
+    <>
+      <a className={`wa-float ${className ?? ""}`} href={href} target="_blank" rel="noopener" aria-label={`Chat with Octo Jet on WhatsApp, ${contact.phoneDisplay}`}>
+        <WhatsAppLogo size={56} />
+        <span className="wa-float__label">WhatsApp us</span>
+      </a>
+      {/* The bubble appears once the visitor scrolls past the top section. */}
+      <FloatReveal />
+    </>
   );
 }

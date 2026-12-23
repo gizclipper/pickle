@@ -5,14 +5,14 @@ const config: ResidentialConfig = {
   key: "carpet-cleaning",
   meta: {
     title: "Carpet & Rug Cleaning Singapore from $69 | Octo Jet",
-    description: "Carpet and rug cleaning at your home in Singapore from $69. A deep foam extraction clean: loose rugs by size, wall-to-wall by quote. GST included.",
+    description: "Carpet and rug cleaning at your home in Singapore from $69. A deep foam extraction clean for loose carpets and rugs, priced by size. GST included.",
   },
   hero: { eyebrow: "Carpet and rug cleaning", headline: "Carpet and rug cleaning,", emphasis: "a deep foam extraction clean.", fromLabel: "cleaned at your home, GST included" },
   strip: upholsteryStrip(),
   pricing: {
     component: "ItemSizeCards",
     title: "Carpet cleaning prices",
-    lead: "Loose carpets and rugs are priced by size. Wall-to-wall carpet is priced by room size, from a photo. GST included.",
+    lead: "Loose carpets and rugs, priced by size up to 300 × 300 cm. Bigger ones by quote. GST included.",
     method: foamMethod,
   },
   sections: [
@@ -53,7 +53,7 @@ const config: ResidentialConfig = {
     },
   ],
   arrival: upholsteryArrival,
-  promise: ["pricing", "machines", "cancellation", "damage"],
+  promise: ["pricing", "machines", "cancellation", "insured"],
   stickyLine: "per carpet, at your home",
   waGeneric: upholsteryGeneric("carpet cleaning", "1 rug, 200 × 200 cm"),
   final: { title: "Book your carpet clean", text: "Tell us the size (length × width), your postal code and date on WhatsApp. We confirm a slot." },

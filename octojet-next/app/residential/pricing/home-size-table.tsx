@@ -1,17 +1,15 @@
-// Deep cleans (spring, move in / out, post renovation): one row per home size. Tap a row to
-// select it for the sticky bar (pick.tsx); its Book button books it directly.
+// Deep cleans (spring, move in / out, post renovation): one row per home size, each with its own
+// Book (or "Ask for a quote") button.
 
 import type { Addon, HomeSizeRow } from "../../data";
 import { Button } from "../../ui";
 import { hours, money } from "../format";
 import { AddOnsBox, AppliancesBox } from "./boxes";
 import { rowHref } from "./options";
-import { PickCard } from "./pick";
 
 export function HomeSizeTable({ rows, addons, service, move }: { rows: HomeSizeRow[]; addons?: Addon[]; service: string; move: boolean }) {
   return (
     <>
-      <p className="r-pick-hint">Tap your home size to select it, then book it from the bar below.</p>
       <div className="r-table" role="table" aria-label={`${service} prices by home size`}>
         <div className="r-table__head" role="row">
           <span role="columnheader">Home size</span>
@@ -23,7 +21,7 @@ export function HomeSizeTable({ rows, addons, service, move }: { rows: HomeSizeR
         {rows.map((r) => {
           const priced = !r.quote && r.price !== undefined;
           return (
-            <PickCard key={r.label} id={r.label} label={`${r.label}, ${priced ? money(r.price!) : "quote"}`} as="div" role="row" className={`r-table__row ${r.highlight ? "r-table__row--hl" : ""}`}>
+            <div key={r.label} role="row" className={`r-table__row ${r.highlight ? "r-table__row--hl" : ""}`}>
               <span className="r-table__size" role="cell">{r.label}</span>
               <span className="r-table__team" role="cell" data-time={r.hours ? hours(r.hours) : ""}>{r.team ? `Team of ${r.team}` : "–"}</span>
               <span className="r-table__time" role="cell">{r.hours ? hours(r.hours) : "–"}</span>
@@ -33,7 +31,7 @@ export function HomeSizeTable({ rows, addons, service, move }: { rows: HomeSizeR
                   {priced ? "Book" : "Ask for a quote"}
                 </Button>
               </span>
-            </PickCard>
+            </div>
           );
         })}
       </div>

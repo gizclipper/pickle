@@ -10,7 +10,7 @@ import { Footer, Nav } from "./sections";
 
 const title = "Octo Jet: commercial and home cleaning in Singapore";
 const description =
-  "Trained, insured cleaning crews for homes, restaurants, supermarkets, offices and event spaces anywhere in Singapore, usually booked within 24 to 48 hours.";
+  "Cleaning crews for homes, offices, shops, restaurants and warehouses anywhere in Singapore. Part-time cleaners, deep cleans, upholstery and commercial cleaning.";
 
 export const metadata: Metadata = {
   title,

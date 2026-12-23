@@ -6,12 +6,16 @@ import type { Addon, HousekeepingPlan } from "../data";
 import { money } from "./format";
 
 const PAYNOW = "(I understand payment by PayNow confirms the booking.)";
+const MINIMUM = "($80 minimum per visit, unless added to a deep clean)";
 
 /** https://wa.me/6587427866?text=… using the number in content.ts. */
 export function waLink(lines: string | string[]): string {
   const text = Array.isArray(lines) ? lines.join("\n") : lines;
   return `${contact.whatsapp}?text=${encodeURIComponent(text)}`;
 }
+
+// The general "Book Now" message: the header button, hero buttons and floating bubble.
+export const bookNowLink = waLink(["Hi Octo Jet, I'd like to book a clean.", "Service:", "Postal code:", "Preferred date:"]);
 
 const addonList = (addons: Addon[]) => addons.map((a) => `${a.name} ${money(a.price)}${a.unit ? ` ${a.unit}` : ""}`).join(", ");
 
@@ -37,6 +41,7 @@ export function itemRowMessage({ service, label, price, addons }: { service: str
     "Anything else (other upholstery items):",
     "Postal code:",
     "Preferred date:",
+    MINIMUM,
     PAYNOW,
   ]);
 }
@@ -65,6 +70,7 @@ export function housekeepingMessage({ plan, hours, price }: { plan: Housekeeping
   else if (plan === "same_day") lines.push("Today or tomorrow:", "Preferred time:");
   else lines.push("Preferred date and time:");
   lines.push("Postal code:", "Home type (HDB / condo / landed):", PAYNOW);
-  if (plan === "same_day") lines.push("(I understand same-day and next-day bookings can't be cancelled or refunded.)");
+  if (plan === "same_day") lines.push("(I understand same-day and next-day bookings can't be cancelled, rescheduled or refunded.)");
+  if (plan === "regular") lines.push("(I understand the first 4 bookings are paid upfront and can't be cancelled or refunded.)");
   return waLink(lines);
 }

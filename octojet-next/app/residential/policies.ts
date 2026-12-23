@@ -6,19 +6,10 @@ import type { IconKey } from "../sections";
 import type { PromiseKey } from "./types";
 
 export const minimum = {
-  cents: 7900,
-  dollars: 79,
+  dollars: 80,
   /** Items on these pages count towards the minimum, and mix freely. */
   appliesTo: ["mattress-cleaning", "sofa-cleaning", "carpet-cleaning", "curtain-blind-cleaning"] as ResidentialKey[],
-  note: "$79 minimum per visit. Sofas, mattresses, carpets, curtains and blinds all count towards it.",
-  waived: "No minimum when added to a spring, move in / out or post renovation clean.",
-};
-
-export const noSurcharge = "No platform, transport, weekend, public holiday or festive surcharge. All prices include GST.";
-
-export const payment = {
-  standard: "You pay by PayNow before the clean, once we confirm your date and slot.",
-  housekeepingPlans: "Weekly and fortnightly plans are collected monthly, in advance.",
+  short: "$80 minimum per visit",
 };
 
 /** A table: a header row, then rows of cells. */
@@ -43,6 +34,7 @@ export const cancellationHousekeeping: PolicyTable = {
     ["Under 24 hours before", "Not possible", "50% kept"],
     ["No-show, or we can't get in", "–", "100% kept"],
     ["Same-day or next-day booking", "Not possible", "No cancellation or refund"],
+    ["First 4 bookings of a weekly or fortnightly plan", "Same as other visits", "No cancellation or refund"],
   ],
 };
 
@@ -84,6 +76,7 @@ export function blockText(block: FaqBlock): string {
         "Under 24 hours before: rescheduling isn't possible, 50% kept if you cancel.",
         "No-show, or we can't get in: 100% kept.",
         "Same-day or next-day bookings can't be rescheduled, cancelled or refunded.",
+        "First 4 bookings of a weekly or fortnightly plan: reschedule like any other visit, no cancellation or refund.",
       ].join(" ");
     case "damage_claims":
       return damageClaims.options.map((o) => `${o.title}: ${o.text}`).join(" ");
@@ -92,15 +85,16 @@ export function blockText(block: FaqBlock): string {
   }
 }
 
-/** The promise cards. Housekeeping uses pricing, reschedule and damage. */
+/** The promise cards ("What you can count on"). "insured" shows only once the owners confirm the
+    cover (owner-approvals.ts). Damage claims stay in the FAQ. */
 export const promises: Record<PromiseKey, { icon: IconKey; title: string; text: string; link?: { label: string; href: string } }> = {
-  pricing: { icon: "tag", title: "Transparent pricing", text: "GST included. No platform, weekend or festive fees." },
-  supplies: { icon: "wrench", title: "Supplies provided", text: "We bring all the equipment and chemicals." },
-  machines: { icon: "wrench", title: "Supplies provided", text: "We bring the machines and cleaning products." },
+  pricing: { icon: "tag", title: "Transparent pricing", text: "GST included. No platform, weekend or festive fees.", link: { label: "See prices", href: "#prices" } },
+  supplies: { icon: "wrench", title: "Supplies provided", text: "We bring all the equipment and chemicals.", link: { label: "What to have ready", href: "#before" } },
+  machines: { icon: "wrench", title: "Supplies provided", text: "We bring the machines and cleaning products.", link: { label: "What to have ready", href: "#before" } },
   cancellation: { icon: "calendar", title: "Clear cancellation terms", text: "Free up to 48 hours before.", link: { label: "Full terms", href: "#faq-cancel" } },
-  reschedule: {
-    icon: "calendar", title: "Free to reschedule",
-    text: "Free to reschedule up to 48 h, once between 24 and 48 h.", link: { label: "Full terms", href: "#faq-cancel" },
+  cancellationHousekeeping: {
+    icon: "calendar", title: "Clear cancellation terms",
+    text: "Full refund if you cancel 48 hours or more before.", link: { label: "Full terms", href: "#faq-cancel" },
   },
-  damage: { icon: "shield", title: "Damage covered", text: "We repair it or cover the cost.", link: { label: "How claims work", href: "#faq-damage" } },
+  insured: { icon: "shield", title: "Insured", text: "Our cleaners are insured while they work in your home." },
 };
