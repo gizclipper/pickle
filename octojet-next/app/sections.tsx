@@ -195,8 +195,8 @@ export function Hero() {
             </div>
             <h1 id="hero-h" className="display-xl">Spotless homes and businesses, without the hassle.</h1>
             <p className="body-l muted">
-              Cleaning crews for homes and businesses across Singapore. Need a part-time cleaner? Ask about today or tomorrow.
-              {BEFORE_CNY && " For deep cleans before Chinese New Year, book 1 to 2 weeks ahead."}
+              Cleaning crews for homes, restaurants, supermarkets, offices and event spaces across Singapore. Need cleaners? Find us.
+              {/* {BEFORE_CNY && " For deep cleans before Chinese New Year, book 1 to 2 weeks ahead."} */}
             </p>
             <HeroButtons />
           </div>
@@ -232,16 +232,15 @@ export function Services() {
         <SectionHead id="services-h" eyebrow="Services" title="Our cleaning services" lead="For homes and businesses, one job at a time or on a regular schedule." />
         {serviceGroups.map((g) => (
           <div key={g.key} className={`svc-group svc-group--${g.key}`} id={g.key} role="group" aria-labelledby={`${g.key}-h`}>
-            <div className="svc-intro">
-              <Img photo={g.img} sizes="(max-width: 639px) 100vw, 600px" />
-              <div className="svc-intro__text">
-                <h3 id={`${g.key}-h`} className="heading-2">{g.name}</h3>
-                <p>{g.line}</p>
-              </div>
+            <div className="svc-head">
+              <h3 id={`${g.key}-h`} className="heading-2">{g.name}</h3>
+              <p>{g.line}</p>
             </div>
-            {g.services.map((s) => (
-              <ServiceCard key={s.key} title={s.name} description={s.line} icon={<Icon name={s.icon} />} href={serviceHref(s.key)} linkLabel="View service" bubbles={false} />
-            ))}
+            <div className="svc-grid">
+              {g.services.map((s) => (
+                <ServiceCard key={s.key} title={s.name} description={s.line} icon={<Icon name={s.icon} />} href={serviceHref(s.key)} linkLabel="View service" bubbles={false} />
+              ))}
+            </div>
           </div>
         ))}
       </div>

@@ -51,14 +51,13 @@ export type Service = {
   intro?: string;
 };
 
-export type ServiceGroup = { key: "residential" | "commercial"; name: string; line: string; img: Photo; services: Service[] };
+export type ServiceGroup = { key: "residential" | "commercial"; name: string; line: string; services: Service[] };
 
 export const serviceGroups: ServiceGroup[] = [
   {
     key: "residential",
     name: "Residential",
     line: "Homes, condos and HDB flats, cleaned room by room.",
-    img: photos.residential,
     services: [
       { key: "housekeeping", name: "Housekeeping", icon: "home", template: "housekeeping", line: "A part-time cleaner for 2, 3 or 4 hours.", photo: photos.cabinet },
       { key: "spring-cleaning", name: "Spring cleaning", icon: "sparkles", template: "deep", line: "A team deep cleans your lived-in home in one visit.", photo: photos.windows },
@@ -74,7 +73,6 @@ export const serviceGroups: ServiceGroup[] = [
     key: "commercial",
     name: "Commercial",
     line: "Daily, weekly or after hours, fitted around your opening times.",
-    img: photos.restaurant,
     services: [
       {
         key: "commercial-cleaning", name: "Commercial cleaning", icon: "building",
